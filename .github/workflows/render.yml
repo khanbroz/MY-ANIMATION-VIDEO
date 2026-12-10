@@ -12,12 +12,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install Hindi Fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
       - name: Install dependencies
         run: npm ci
-      - name: Generate 80 Hindi Cartoon Story Voices (10-Min Full Story)
+      - name: Generate 80 Hindi Cartoon Story Voices + Intro Sound
         run: |
           pip install edge-tts
           mkdir -p public
+          ffmpeg -f lavfi -i "sine=frequency=523:duration=0.35" -f lavfi -i "sine=frequency=659:duration=0.35" -f lavfi -i "sine=frequency=784:duration=0.8" -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1,afade=t=out:st=0.9:d=0.6,volume=0.35" public/intro.mp3 -y
           edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "चंदनपुर गाँव में एक गरीब माँ अपने दो बेटों, राजू और सोनू के साथ रहती थी।" --write-media public/line1.mp3
           edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "बड़ा बेटा राजू बेहद आलसी था, जबकि छोटा बेटा सोनू दिन-रात मेहनत करता था।" --write-media public/line2.mp3
           edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "बेटा राजू, सूरज सिर पर आ गया है! उठ जा और सोनू के साथ खेतों में चल।" --write-media public/line3.mp3
