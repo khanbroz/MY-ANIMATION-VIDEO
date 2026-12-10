@@ -1,5 +1,4 @@
 name: Render Animation Video
-
 on:
   workflow_dispatch:
 
