@@ -16,6 +16,35 @@ jobs:
         with:
           node-version: 20
 
+      - name: Generate 2-Min Hindi AI Voices
+        run: |
+          pip install edge-tts
+          mkdir -p public
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Aaj jaldi so jaata hoon yaar, kal subah saat baje final exam hai." --write-media public/line1.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Sone se pehle ye soch, 2018 mein tune relative ko same to you kyun bola tha?" --write-media public/line2.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Bhai woh aath saal purani baat hai! Mujhe sone de please!" --write-media public/line3.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Achha thik hai, par chapter four mein Mitochondria ki spelling kya thi?" --write-media public/line4.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Ab Google kiye bina neend nahi aayegi! Bas ek minute phone dekhta hoon." --write-media public/line5.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Good morning! Reels dekhte dekhte subah ke saat baj gaye!" --write-media public/line6.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Koi baat nahi, bina padhe exam hall mein full confidence se jaunga!" --write-media public/line7.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Question paper dekhte hi teri saari overconfidence hawa ho jayegi." --write-media public/line8.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Bhai pehla question hi out of syllabus hai! Ye kaunsi bhasha likhi hai?" --write-media public/line9.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Ye wahi chapter hai jo tune kal raat chhod diya tha, easy hai bolke!" --write-media public/line10.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Piche wale topper se puchhta hoon. Oye bhai, question number two bata de!" --write-media public/line11.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Topper khud extra sheet maang raha hai, aur tu abhi tak naam hi likh raha hai!" --write-media public/line12.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Koi baat nahi, ab main apni khud ki kahani banake paanch page bhar dunga!" --write-media public/line13.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Teacher copy check karte waqt has has ke pagal ho jayenge!" --write-media public/line14.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Exam khatam! Aaj se kasam khata hoon, agle semester roz padhunga!" --write-media public/line15.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Ye dialogue tu pichhle chaar semester se bol raha hai, jhooth mat bol!" --write-media public/line16.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Nahi bhai, is baar time table bana liya hai! Subah paanch baje uthunga!" --write-media public/line17.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Aur paanch baje ka alarm band karke phir barah baje tak soyega!" --write-media public/line18.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Abhi to bas ek episode web series dekhta hoon, phir padhai shuru!" --write-media public/line19.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Ek episode bolke poora season khatam ho gaya, aur result ka din aa gaya!" --write-media public/line20.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Bhagwan bas passing marks dilwa do, main mandir mein laddoo chadhaunga!" --write-media public/line21.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Result khul gaya! Dekh, tu sirf ek number se pass ho gaya bhai!" --write-media public/line22.mp3
+          edge-tts --voice "hi-IN-MadhurNeural" --text "Kya baat hai! Dekha mera talent? Ek raat padhke bhi pass ho gaya!" --write-media public/line23.mp3
+          edge-tts --voice "hi-IN-SwaraNeural" --text "Sudhar ja bhai, agle exam mein kismat har baar saath nahi degi! Subscribe kar lo dosto!" --write-media public/line24.mp3
+
       - name: Install dependencies
         run: npm ci
 
