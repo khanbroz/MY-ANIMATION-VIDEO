@@ -18,36 +18,77 @@ jobs:
           node-version: "20"
           cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies and ffmpeg
+        run: |
+          npm ci
+          sudo apt-get update && sudo apt-get install -y ffmpeg
 
-      - name: Generate Per-Scene Hindi Voiceover Audio
+      - name: Generate Multi-Voice Hindi Audio & Exact Durations
         run: |
           mkdir -p public
           python3 -m venv .venv
-          .venv/bin/pip install gTTS
+          .venv/bin/pip install edge-tts
           .venv/bin/python - << 'EOF'
-          from gtts import gTTS
+          import asyncio
+          import json
+          import subprocess
+          import edge_tts
 
-          beats = [
-              "Gaon mein Vaidya Mohan Ji ki purani ayurvedic dukaan thi, jahan unke paanch bete milkar jadibooti aur churna taiyar karte the.",
-              "Lekin waqt badalne ke saath gaon ke log desi jadibooti chhodkar shehar ke doctor aur medical store ki taraf jaane lage.",
-              "Pitaji, pehle roz pachas-saath pudiya bikti thi, par aaj poore din mein sirf do chhote order aaye hain. Dukaan ka kiraya bhi mushkil ho gaya hai.",
-              "Suniye ji, ghar ka rashan khatam ho raha hai aur dukaan ke kiraye ka notice bhi aa gaya hai. Paanchon bahuein bhi chinta mein hain.",
-              "Majboori mein paanchon bhai shehar mein thekedar ke paas mazdoori karne gaye, lekin kaam poora hone ke baad thekedar bina paise diye bhaag gaya.",
-              "Mukul beta, tum log pareshan mat ho. Jaise-taise karke gaon wapas aa jao, parivar saath rahega to har mushkil ka hal nikal aayega.",
-              "Thand badhne se sabke haath-pair phatne lage hain. Neha bahu, almari se mere pitaji ki purani ayurvedic nuskha kitaab lekar aao.",
-              "Maine kitaab ke nuskhe se mom, sarson tel aur jadibooti ka malham banaya hai, aur Shilpa aur Riya ne genda phool aur aloe vera ki cream taiyar ki hai.",
-              "Besan, haldi, chandan aur gulabjal ka ubtan lagane se sabki twacha nikhhar gayi. Pados ki auratein bhi hamare desi nuskhe maangne lagi hain.",
-              "Pitaji, agar hum saaf-suthri mitti ki handi mein yeh ayurvedic malham aur ubtan taiyar karein, to poore gaon aur shehar mein bech sakte hain.",
-              "Paanchon bahuon ne din-raat mehnat karke bees mitti ki handiyan sajayin, aur gaon ke haat mein pehle hi din saari handiyan bik gayin!",
-              "Madam ji, mere gaon ki paanch bahuon ne shuddh ayurvedic malham aur cream banayi hai. Ek baar lagakar dekhiye, aapki phati ediyan bilkul theek ho jayengi.",
-              "Tum logon ke ayurvedic utpad kamal ke hain! Mujhe do hazaar mitti ki handiyon ka order dena hai, aur yeh lo pachaas hazaar rupaye advance.",
-              "Paanch bahuon ki samajhdari aur parivar ki ekta ne sukhi padi dukaan ko phir se chamka diya. Sach hi hai, ekta aur paramparik gyan se har mushkil jeeti ja sakti hai."
+          LINES = [
+              (1, "hi-IN-MadhurNeural", "-5%", "-8Hz", "गांव में वैद्य मोहन जी की पुरानी आयुर्वेदिक दुकान थी, जहां उनके पांच बेटे मिलकर जड़ी-बूटी और चूर्ण तैयार करते थे।"),
+              (2, "hi-IN-MadhurNeural", "+0%", "+0Hz", "लेकिन समय बदलने के साथ गांव के लोग देसी जड़ी-बूटी छोड़कर शहर के डॉक्टर और मेडिकल स्टोर जाने लगे।"),
+              (3, "hi-IN-MadhurNeural", "+4%", "+12Hz", "पिताजी, पहले रोज पचास-साठ पुड़िया बिकती थीं, पर आज पूरे दिन में सिर्फ दो छोटे ऑर्डर आए हैं।"),
+              (4, "hi-IN-MadhurNeural", "+2%", "+4Hz", "हां पिताजी, इतनी कम कमाई में बड़े परिवार का खर्च और दुकान का किराया कैसे चलेगा?"),
+              (5, "hi-IN-MadhurNeural", "-8%", "-14Hz", "धीरज रखो बेटों। हमारे पुरखों का आयुर्वेदिक ज्ञान जड़ से बीमारी मिटाता है, मेहनत कभी बेकार नहीं जाती।"),
+              (6, "hi-IN-SwaraNeural", "+0%", "+2Hz", "सुनिए जी, घर का राशन खत्म हो रहा है और दुकान के किराए का नोटिस भी आ गया है।"),
+              (7, "hi-IN-MadhurNeural", "-6%", "-10Hz", "किराए और राशन की चिंता मत करो, पहले घर के हालात संभालने का रास्ता निकालना होगा।"),
+              (8, "hi-IN-SwaraNeural", "+2%", "+6Hz", "पांचों बहुएं भी घर की तंगी देखकर चिंतित हैं, पर सब हिम्मत से साथ खड़ी हैं।"),
+              (9, "hi-IN-MadhurNeural", "+3%", "+8Hz", "गांव में काम नहीं मिल रहा है, इसलिए हम पांचों भाई शहर में ठेकेदार के पास मजदूरी करने जा रहे हैं।"),
+              (10, "hi-IN-MadhurNeural", "+0%", "+0Hz", "शहर की इमारत पर पांचों भाइयों ने कई दिन पसीना बहाया और ईंट-सीमेंट ढोने का काम पूरा किया।"),
+              (11, "hi-IN-MadhurNeural", "-2%", "-4Hz", "काम खत्म होते ही ठेकेदार गायब हो गया और मालिक ने मजदूरी देने से साफ मना कर दिया।"),
+              (12, "hi-IN-MadhurNeural", "+5%", "+10Hz", "अरे मालिक, हमने दिन-रात मेहनत की है, घर लौटने का किराया भी हमारे पास नहीं बचा है।"),
+              (13, "hi-IN-SwaraNeural", "+0%", "+4Hz", "मुकुल बेटा, तुम लोग परेशान मत हो। जैसे-तैसे गांव लौट आओ, परिवार साथ रहेगा तो हल निकलेगा।"),
+              (14, "hi-IN-MadhurNeural", "-7%", "-12Hz", "कड़ाके की ठंड में सबके हाथ-पैर फटने लगे हैं। नेहा बहू, अलमारी से पिताजी की पुरानी किताब लाओ।"),
+              (15, "hi-IN-SwaraNeural", "+3%", "+8Hz", "जी पिताजी, मैंने किताब से मोम, सरसों तेल और जड़ी-बूटी का मलहम चूल्हे पर तैयार कर लिया है।"),
+              (16, "hi-IN-SwaraNeural", "+4%", "+10Hz", "और मैंने व रिया ने गेंदा फूल और एलोवेरा मिलाकर ठंड की क्रीम और बेसन-हल्दी का उबटन बनाया है।"),
+              (17, "hi-IN-SwaraNeural", "+1%", "+2Hz", "दीदी, उबटन और मलहम लगाने से बच्चों व बड़ों की फटी त्वचा मुलायम और चमकदार हो गई है।"),
+              (18, "hi-IN-SwaraNeural", "+2%", "+6Hz", "आंगन में पड़ोसियों ने भी जब यह असर देखा, तो वे भी देसी मलहम और क्रीम के बारे में पूछने लगीं।"),
+              (19, "hi-IN-SwaraNeural", "+4%", "+10Hz", "पिताजी, अगर हम साफ मिट्टी की हांडी में यह आयुर्वेदिक मलहम और उबटन बेचें तो नया काम चल सकता है।"),
+              (20, "hi-IN-MadhurNeural", "-5%", "-10Hz", "यह विचार बहुत अच्छा है। साफ-सफाई और सच्चाई से बना सामान लोगों का भरोसा जरूर जीतेगा।"),
+              (21, "hi-IN-MadhurNeural", "+3%", "+8Hz", "पांचों बहुओं ने मिलकर बीस मिट्टी की हांडियां सजाईं और गांव के हाट में पहली ही बार में सब बिक गईं।"),
+              (22, "hi-IN-SwaraNeural", "+3%", "+9Hz", "मैडम जी, हमारे गांव की पांच बहुओं ने शुद्ध आयुर्वेदिक मलहम बनाया है, इससे फटी एड़ियां ठीक होती हैं।"),
+              (23, "hi-IN-SwaraNeural", "-2%", "-2Hz", "सच में इससे आराम मिला है! मुझे दो हजार हांडियों का ऑर्डर देना है, यह लो पचास हजार एडवांस।"),
+              (24, "hi-IN-MadhurNeural", "-6%", "-12Hz", "पांच बहुओं की समझदारी और परिवार की एकता ने किस्मत बदल दी। एकता और परंपरा से हर मुश्किल जीत सकते हैं।"),
           ]
 
-          for idx, text in enumerate(beats, start=1):
-              gTTS(text=text, lang="hi").save(f"public/beat_{idx}.mp3")
+          async def main():
+              durations = {}
+              for idx, voice, rate, pitch, text in LINES:
+                  out_mp3 = f"public/beat_{idx}.mp3"
+                  comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+                  await comm.save(out_mp3)
+                  probe = subprocess.run(
+                      [
+                          "ffprobe",
+                          "-v",
+                          "error",
+                          "-show_entries",
+                          "format=duration",
+                          "-of",
+                          "default=noprint_wrappers=1:nokey=1",
+                          out_mp3,
+                      ],
+                      capture_output=True,
+                      text=True,
+                      check=True,
+                  )
+                  sec = float(probe.stdout.strip())
+                  durations[str(idx)] = round(sec, 3)
+
+              with open("public/audio-durations.json", "w", encoding="utf-8") as f:
+                  json.dump(durations, f, ensure_ascii=False, indent=2)
+
+          asyncio.run(main())
           EOF
 
       - name: Render 10-Minute Five Bahus Video
