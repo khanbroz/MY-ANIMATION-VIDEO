@@ -27,12 +27,14 @@ jobs:
         run: |
           mkdir -p public
           python3 -m venv .venv
-          .venv/bin/pip install edge-tts
+          .venv/bin/pip install edge-tts gTTS
           .venv/bin/python - << 'EOF'
           import asyncio
           import json
+          import os
           import subprocess
           import edge_tts
+          from gtts import gTTS
 
           LINES = [
               (1, "hi-IN-MadhurNeural", "-5%", "-8Hz", "गांव में वैद्य मोहन जी की पुरानी आयुर्वेदिक दुकान थी, जहां उनके पांच बेटे मिलकर जड़ी-बूटी और चूर्ण तैयार करते थे।"),
@@ -61,12 +63,26 @@ jobs:
               (24, "hi-IN-MadhurNeural", "-6%", "-12Hz", "पांच बहुओं की समझदारी और परिवार की एकता ने किस्मत बदल दी। एकता और परंपरा से हर मुश्किल जीत सकते हैं।"),
           ]
 
+          async def synth_one(idx, voice, rate, pitch, text, out_mp3):
+              for attempt in range(4):
+                  try:
+                      comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+                      await comm.save(out_mp3)
+                      if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
+                          return
+                  except Exception as exc:
+                      print(f"Beat {idx} edge-tts attempt {attempt + 1} failed: {exc}")
+                      await asyncio.sleep(1.5 * (attempt + 1))
+
+              print(f"Beat {idx} falling back to gTTS")
+              gTTS(text=text, lang="hi").save(out_mp3)
+
           async def main():
               durations = {}
               for idx, voice, rate, pitch, text in LINES:
                   out_mp3 = f"public/beat_{idx}.mp3"
-                  comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-                  await comm.save(out_mp3)
+                  await synth_one(idx, voice, rate, pitch, text, out_mp3)
+                  await asyncio.sleep(0.4)
                   probe = subprocess.run(
                       [
                           "ffprobe",
