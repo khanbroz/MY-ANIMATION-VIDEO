@@ -11,7 +11,7 @@ import {
 } from "remotion";
 
 export const VIDEO_FPS = 30;
-export const TOTAL_DURATION_FRAMES = 18000; // 10 minutes at 30fps
+export const FALLBACK_TOTAL_FRAMES = 7200;
 
 export type LocationId =
   | "ayurvedic_shop"
@@ -85,12 +85,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "Narrator",
     subtitle:
       "गांव में वैद्य मोहन जी की पुरानी आयुर्वेदिक दुकान थी, जहां उनके पांच बेटे मिलकर जड़ी-बूटी और चूर्ण तैयार करते थे।",
-    cameraZoom: [1.0, 1.05],
-    cameraPanX: [0, -18],
+    cameraZoom: [1.0, 1.04],
+    cameraPanX: [0, -14],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 520, y: 890, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "mukul", name: "मुकुल", x: 960, y: 890, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
-      { role: "son2", name: "भाई 2", x: 1350, y: 890, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 520, y: 885, scale: 1.03, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 960, y: 885, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "son2", name: "भाई 2", x: 1350, y: 885, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -101,11 +101,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "Narrator",
     subtitle:
       "लेकिन समय बदलने के साथ गांव के लोग देसी जड़ी-बूटी छोड़कर शहर के डॉक्टर और मेडिकल स्टोर जाने लगे।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [-25, 25],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-20, 20],
     actors: [
-      { role: "son3", name: "ग्रामीण", x: 470, y: 900, scale: 0.98, facing: "right", action: "walk_right", isSpeaking: false },
-      { role: "seema", name: "गांव की महिला", x: 1360, y: 900, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "son3", name: "ग्रामीण", x: 470, y: 895, scale: 0.98, facing: "right", action: "walk_right", isSpeaking: false },
+      { role: "seema", name: "गांव की महिला", x: 1360, y: 895, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -116,12 +116,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मुकुल",
     subtitle:
       "पिताजी, पहले रोज पचास-साठ पुड़िया बिकती थीं, पर आज पूरे दिन में सिर्फ दो छोटे ऑर्डर आए हैं।",
-    cameraZoom: [1.03, 1.08],
-    cameraPanX: [12, -12],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [10, -10],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 520, y: 890, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "mukul", name: "मुकुल", x: 1020, y: 890, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: true },
-      { role: "son2", name: "भाई 2", x: 1390, y: 890, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 520, y: 885, scale: 1.03, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 1020, y: 885, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: true },
+      { role: "son2", name: "भाई 2", x: 1390, y: 885, scale: 0.98, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -132,12 +132,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "भाई 2",
     subtitle:
       "हां पिताजी, इतनी कम कमाई में बड़े परिवार का खर्च और दुकान का किराया कैसे चलेगा?",
-    cameraZoom: [1.02, 1.06],
-    cameraPanX: [-10, 10],
+    cameraZoom: [1.02, 1.05],
+    cameraPanX: [-8, 8],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 480, y: 890, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "mukul", name: "मुकुल", x: 940, y: 890, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
-      { role: "son2", name: "भाई 2", x: 1350, y: 890, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: true },
+      { role: "mohan", name: "मोहन जी", x: 480, y: 885, scale: 1.03, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 940, y: 885, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "son2", name: "भाई 2", x: 1350, y: 885, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: true },
     ],
   },
   {
@@ -148,11 +148,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मोहन जी",
     subtitle:
       "धीरज रखो बेटों। हमारे पुरखों का आयुर्वेदिक ज्ञान जड़ से बीमारी मिटाता है, मेहनत कभी बेकार नहीं जाती।",
-    cameraZoom: [1.04, 1.08],
-    cameraPanX: [0, -15],
+    cameraZoom: [1.03, 1.07],
+    cameraPanX: [0, -12],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 540, y: 890, scale: 1.06, facing: "right", action: "stand_talk", isSpeaking: true },
-      { role: "mukul", name: "मुकुल", x: 1020, y: 890, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 540, y: 885, scale: 1.05, facing: "right", action: "stand_talk", isSpeaking: true },
+      { role: "mukul", name: "मुकुल", x: 1020, y: 885, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -163,11 +163,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "कमला देवी",
     subtitle:
       "सुनिए जी, घर का राशन खत्म हो रहा है और दुकान के किराए का नोटिस भी आ गया है।",
-    cameraZoom: [1.0, 1.05],
-    cameraPanX: [0, 18],
+    cameraZoom: [1.0, 1.04],
+    cameraPanX: [0, 14],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 540, y: 900, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: false },
-      { role: "kamala", name: "कमला देवी", x: 1040, y: 900, scale: 1.03, facing: "left", action: "sit_talk", isSpeaking: true },
+      { role: "mohan", name: "मोहन जी", x: 540, y: 895, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: false },
+      { role: "kamala", name: "कमला देवी", x: 1040, y: 895, scale: 1.03, facing: "left", action: "sit_talk", isSpeaking: true },
     ],
   },
   {
@@ -178,11 +178,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मोहन जी",
     subtitle:
       "किराए और राशन की चिंता मत करो, पहले घर के हालात संभालने का रास्ता निकालना होगा।",
-    cameraZoom: [1.03, 1.07],
-    cameraPanX: [-12, 12],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-10, 10],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 560, y: 900, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
-      { role: "kamala", name: "कमला देवी", x: 1060, y: 900, scale: 1.02, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 560, y: 895, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
+      { role: "kamala", name: "कमला देवी", x: 1060, y: 895, scale: 1.02, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -193,12 +193,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "नेहा",
     subtitle:
       "पांचों बहुएं भी घर की तंगी देखकर चिंतित हैं, पर सब हिम्मत से साथ खड़ी हैं।",
-    cameraZoom: [1.0, 1.05],
-    cameraPanX: [15, -15],
+    cameraZoom: [1.0, 1.04],
+    cameraPanX: [12, -12],
     actors: [
-      { role: "bahu_neha", name: "नेहा", x: 640, y: 900, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: true },
-      { role: "bahu_shilpa", name: "शिल्पा", x: 1040, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
-      { role: "bahu_riya", name: "रिया", x: 1400, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_neha", name: "नेहा", x: 600, y: 895, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: true },
+      { role: "bahu_shilpa", name: "शिल्पा", x: 980, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_riya", name: "रिया", x: 1340, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -209,12 +209,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मुकुल",
     subtitle:
       "गांव में काम नहीं मिल रहा है, इसलिए हम पांचों भाई शहर में ठेकेदार के पास मजदूरी करने जा रहे हैं।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [-20, 20],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-16, 16],
     actors: [
-      { role: "mukul", name: "मुकुल", x: 520, y: 900, scale: 1.02, facing: "right", action: "walk_right", isSpeaking: true },
-      { role: "son2", name: "भाई 2", x: 960, y: 900, scale: 1.0, facing: "right", action: "walk_right", isSpeaking: false },
-      { role: "contractor", name: "ठेकेदार", x: 1440, y: 900, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 520, y: 895, scale: 1.02, facing: "right", action: "walk_right", isSpeaking: true },
+      { role: "son2", name: "भाई 2", x: 940, y: 895, scale: 1.0, facing: "right", action: "walk_right", isSpeaking: false },
+      { role: "contractor", name: "ठेकेदार", x: 1440, y: 895, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -225,11 +225,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "Narrator",
     subtitle:
       "शहर की इमारत पर पांचों भाइयों ने कई दिन पसीना बहाया और ईंट-सीमेंट ढोने का काम पूरा किया।",
-    cameraZoom: [1.02, 1.08],
-    cameraPanX: [-25, 25],
+    cameraZoom: [1.02, 1.07],
+    cameraPanX: [-20, 20],
     actors: [
-      { role: "mukul", name: "मुकुल", x: 560, y: 900, scale: 1.02, facing: "right", action: "carry_bricks", isSpeaking: false },
-      { role: "son2", name: "भाई 2", x: 1120, y: 900, scale: 1.0, facing: "right", action: "carry_bricks", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 560, y: 895, scale: 1.02, facing: "right", action: "carry_bricks", isSpeaking: false },
+      { role: "son2", name: "भाई 2", x: 1120, y: 895, scale: 1.0, facing: "right", action: "carry_bricks", isSpeaking: false },
     ],
   },
   {
@@ -240,11 +240,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "Narrator",
     subtitle:
       "काम खत्म होते ही ठेकेदार गायब हो गया और मालिक ने मजदूरी देने से साफ मना कर दिया।",
-    cameraZoom: [1.03, 1.08],
-    cameraPanX: [15, -15],
+    cameraZoom: [1.02, 1.07],
+    cameraPanX: [12, -12],
     actors: [
-      { role: "mukul", name: "मुकुल", x: 640, y: 900, scale: 1.02, facing: "right", action: "distress_sit", isSpeaking: false },
-      { role: "son2", name: "भाई 2", x: 1180, y: 900, scale: 1.02, facing: "left", action: "distress_sit", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 640, y: 895, scale: 1.02, facing: "right", action: "distress_sit", isSpeaking: false },
+      { role: "son2", name: "भाई 2", x: 1180, y: 895, scale: 1.02, facing: "left", action: "distress_sit", isSpeaking: false },
     ],
   },
   {
@@ -255,11 +255,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मुकुल",
     subtitle:
       "अरे मालिक, हमने दिन-रात मेहनत की है, घर लौटने का किराया भी हमारे पास नहीं बचा है।",
-    cameraZoom: [1.04, 1.09],
-    cameraPanX: [-12, 12],
+    cameraZoom: [1.03, 1.08],
+    cameraPanX: [-10, 10],
     actors: [
-      { role: "mukul", name: "मुकुल", x: 660, y: 900, scale: 1.04, facing: "right", action: "distress_sit", isSpeaking: true },
-      { role: "son2", name: "भाई 2", x: 1180, y: 900, scale: 1.0, facing: "left", action: "distress_sit", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 660, y: 895, scale: 1.04, facing: "right", action: "distress_sit", isSpeaking: true },
+      { role: "son2", name: "भाई 2", x: 1180, y: 895, scale: 1.0, facing: "left", action: "distress_sit", isSpeaking: false },
     ],
   },
   {
@@ -270,11 +270,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "कमला देवी",
     subtitle:
       "मुकुल बेटा, तुम लोग परेशान मत हो। जैसे-तैसे गांव लौट आओ, परिवार साथ रहेगा तो हल निकलेगा।",
-    cameraZoom: [1.02, 1.06],
-    cameraPanX: [0, 15],
+    cameraZoom: [1.02, 1.05],
+    cameraPanX: [0, 12],
     actors: [
-      { role: "kamala", name: "कमला देवी", x: 740, y: 900, scale: 1.04, facing: "right", action: "hold_phone", isSpeaking: true },
-      { role: "mohan", name: "मोहन जी", x: 1240, y: 900, scale: 1.02, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "kamala", name: "कमला देवी", x: 740, y: 895, scale: 1.04, facing: "right", action: "hold_phone", isSpeaking: true },
+      { role: "mohan", name: "मोहन जी", x: 1240, y: 895, scale: 1.02, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -285,11 +285,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मोहन जी",
     subtitle:
       "कड़ाके की ठंड में सबके हाथ-पैर फटने लगे हैं। नेहा बहू, अलमारी से पिताजी की पुरानी किताब लाओ।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [-15, 15],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-12, 12],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 560, y: 900, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
-      { role: "bahu_neha", name: "नेहा", x: 1140, y: 900, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 560, y: 895, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
+      { role: "bahu_neha", name: "नेहा", x: 1140, y: 895, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -300,11 +300,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "नेहा",
     subtitle:
       "जी पिताजी, मैंने किताब से मोम, सरसों तेल और जड़ी-बूटी का मलहम चूल्हे पर तैयार कर लिया है।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [10, -20],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [8, -16],
     actors: [
-      { role: "bahu_neha", name: "नेहा", x: 760, y: 900, scale: 1.04, facing: "left", action: "stir_pot", isSpeaking: true },
-      { role: "bahu_shilpa", name: "शिल्पा", x: 1280, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_neha", name: "नेहा", x: 760, y: 895, scale: 1.04, facing: "left", action: "stir_pot", isSpeaking: true },
+      { role: "bahu_shilpa", name: "शिल्पा", x: 1280, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -315,11 +315,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "शिल्पा",
     subtitle:
       "और मैंने व रिया ने गेंदा फूल और एलोवेरा मिलाकर ठंड की क्रीम और बेसन-हल्दी का उबटन बनाया है।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [-15, 15],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-12, 12],
     actors: [
-      { role: "bahu_shilpa", name: "शिल्पा", x: 960, y: 900, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
-      { role: "bahu_riya", name: "रिया", x: 1380, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_shilpa", name: "शिल्पा", x: 960, y: 895, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: true },
+      { role: "bahu_riya", name: "रिया", x: 1380, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -331,10 +331,10 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     subtitle:
       "दीदी, उबटन और मलहम लगाने से बच्चों व बड़ों की फटी त्वचा मुलायम और चमकदार हो गई है।",
     cameraZoom: [1.04, 1.01],
-    cameraPanX: [15, -15],
+    cameraPanX: [12, -12],
     actors: [
-      { role: "bahu_riya", name: "रिया", x: 640, y: 900, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: true },
-      { role: "bahu_neha", name: "नेहा", x: 1080, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_riya", name: "रिया", x: 640, y: 895, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: true },
+      { role: "bahu_neha", name: "नेहा", x: 1080, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
     ],
   },
   {
@@ -345,11 +345,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "सीमा",
     subtitle:
       "आंगन में पड़ोसियों ने भी जब यह असर देखा, तो वे भी देसी मलहम और क्रीम के बारे में पूछने लगीं।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [-18, 18],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [-14, 14],
     actors: [
-      { role: "bahu_neha", name: "नेहा", x: 740, y: 900, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: false },
-      { role: "seema", name: "सीमा", x: 1340, y: 900, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
+      { role: "bahu_neha", name: "नेहा", x: 740, y: 895, scale: 1.02, facing: "right", action: "sit_talk", isSpeaking: false },
+      { role: "seema", name: "सीमा", x: 1340, y: 895, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
     ],
   },
   {
@@ -360,12 +360,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "नेहा",
     subtitle:
       "पिताजी, अगर हम साफ मिट्टी की हांडी में यह आयुर्वेदिक मलहम और उबटन बेचें तो नया काम चल सकता है।",
-    cameraZoom: [1.02, 1.07],
-    cameraPanX: [12, -12],
+    cameraZoom: [1.02, 1.06],
+    cameraPanX: [10, -10],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 520, y: 900, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: false },
-      { role: "bahu_neha", name: "नेहा", x: 1020, y: 900, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
-      { role: "mukul", name: "मुकुल", x: 1400, y: 900, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 520, y: 895, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_neha", name: "नेहा", x: 1020, y: 895, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
+      { role: "mukul", name: "मुकुल", x: 1400, y: 895, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -376,12 +376,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मोहन जी",
     subtitle:
       "यह विचार बहुत अच्छा है। साफ-सफाई और सच्चाई से बना सामान लोगों का भरोसा जरूर जीतेगा।",
-    cameraZoom: [1.04, 1.08],
-    cameraPanX: [-10, 10],
+    cameraZoom: [1.03, 1.07],
+    cameraPanX: [-8, 8],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 540, y: 900, scale: 1.06, facing: "right", action: "sit_talk", isSpeaking: true },
-      { role: "kamala", name: "कमला देवी", x: 980, y: 900, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
-      { role: "bahu_neha", name: "नेहा", x: 1360, y: 900, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 540, y: 895, scale: 1.06, facing: "right", action: "sit_talk", isSpeaking: true },
+      { role: "kamala", name: "कमला देवी", x: 980, y: 895, scale: 1.0, facing: "left", action: "sit_talk", isSpeaking: false },
+      { role: "bahu_neha", name: "नेहा", x: 1360, y: 895, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -392,12 +392,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मुकुल",
     subtitle:
       "पांचों बहुओं ने मिलकर बीस मिट्टी की हांडियां सजाईं और गांव के हाट में पहली ही बार में सब बिक गईं।",
-    cameraZoom: [1.02, 1.08],
-    cameraPanX: [-20, 20],
+    cameraZoom: [1.02, 1.07],
+    cameraPanX: [-16, 16],
     actors: [
-      { role: "mukul", name: "मुकुल", x: 560, y: 900, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: true },
-      { role: "bahu_neha", name: "नेहा", x: 1020, y: 900, scale: 1.0, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "bahu_shilpa", name: "शिल्पा", x: 1390, y: 900, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 560, y: 895, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: true },
+      { role: "bahu_neha", name: "नेहा", x: 1020, y: 895, scale: 1.0, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "bahu_shilpa", name: "शिल्पा", x: 1390, y: 895, scale: 1.0, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -408,11 +408,11 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "सीमा",
     subtitle:
       "मैडम जी, हमारे गांव की पांच बहुओं ने शुद्ध आयुर्वेदिक मलहम बनाया है, इससे फटी एड़ियां ठीक होती हैं।",
-    cameraZoom: [1.0, 1.06],
-    cameraPanX: [0, 18],
+    cameraZoom: [1.0, 1.05],
+    cameraPanX: [0, 14],
     actors: [
-      { role: "madam", name: "मैडम", x: 600, y: 900, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: false },
-      { role: "seema", name: "सीमा", x: 1200, y: 900, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
+      { role: "madam", name: "मैडम", x: 600, y: 895, scale: 1.04, facing: "right", action: "sit_talk", isSpeaking: false },
+      { role: "seema", name: "सीमा", x: 1200, y: 895, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: true },
     ],
   },
   {
@@ -423,12 +423,12 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "मैडम",
     subtitle:
       "सच में इससे आराम मिला है! मुझे दो हजार हांडियों का ऑर्डर देना है, यह लो पचास हजार एडवांस।",
-    cameraZoom: [1.02, 1.08],
-    cameraPanX: [-12, 12],
+    cameraZoom: [1.02, 1.07],
+    cameraPanX: [-10, 10],
     actors: [
-      { role: "madam", name: "मैडम", x: 560, y: 900, scale: 1.04, facing: "right", action: "handover_cash", isSpeaking: true },
-      { role: "bahu_neha", name: "नेहा", x: 1020, y: 900, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
-      { role: "mohan", name: "मोहन जी", x: 1400, y: 900, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "madam", name: "मैडम", x: 560, y: 895, scale: 1.04, facing: "right", action: "handover_cash", isSpeaking: true },
+      { role: "bahu_neha", name: "नेहा", x: 1020, y: 895, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 1400, y: 895, scale: 1.04, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
   {
@@ -439,43 +439,33 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     speaker: "Narrator",
     subtitle:
       "पांच बहुओं की समझदारी और परिवार की एकता ने किस्मत बदल दी। एकता और परंपरा से हर मुश्किल जीत सकते हैं।",
-    cameraZoom: [1.06, 1.01],
+    cameraZoom: [1.05, 1.01],
     cameraPanX: [0, 0],
     actors: [
-      { role: "mohan", name: "मोहन जी", x: 460, y: 895, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "kamala", name: "कमला देवी", x: 780, y: 895, scale: 1.02, facing: "right", action: "stand_talk", isSpeaking: false },
-      { role: "bahu_neha", name: "नेहा", x: 1120, y: 895, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
-      { role: "mukul", name: "मुकुल", x: 1440, y: 895, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mohan", name: "मोहन जी", x: 460, y: 890, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "kamala", name: "कमला देवी", x: 780, y: 890, scale: 1.02, facing: "right", action: "stand_talk", isSpeaking: false },
+      { role: "bahu_neha", name: "नेहा", x: 1120, y: 890, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
+      { role: "mukul", name: "मुकुल", x: 1440, y: 890, scale: 1.02, facing: "left", action: "stand_talk", isSpeaking: false },
     ],
   },
 ];
 
-const buildComputedBeats = (
+export const buildComputedBeats = (
   durationsSec: Record<string, number> | null
-): ComputedBeat[] => {
-  const rawSeconds = BEAT_TEMPLATES.map((t) => {
-    const measured = durationsSec?.[String(t.id)];
-    const baseSec =
-      typeof measured === "number" && measured > 0 ? measured : t.fallbackSeconds;
-    return Math.max(4, baseSec + 0.9);
-  });
-
-  const totalRawSec = rawSeconds.reduce((acc, s) => acc + s, 0);
-  const scaleFactor = TOTAL_DURATION_FRAMES / VIDEO_FPS / totalRawSec;
-
+): { beats: ComputedBeat[]; totalFrames: number } => {
   let cursor = 0;
-  return BEAT_TEMPLATES.map((tpl, idx) => {
+
+  const beats: ComputedBeat[] = BEAT_TEMPLATES.map((tpl) => {
+    const measured = durationsSec?.[String(tpl.id)];
     const spokenSec =
-      durationsSec?.[String(tpl.id)] && durationsSec[String(tpl.id)] > 0
-        ? durationsSec[String(tpl.id)]
-        : tpl.fallbackSeconds;
-    const durationInFrames =
-      idx === BEAT_TEMPLATES.length - 1
-        ? Math.max(60, TOTAL_DURATION_FRAMES - cursor)
-        : Math.max(60, Math.round(rawSeconds[idx] * scaleFactor * VIDEO_FPS));
+      typeof measured === "number" && measured > 0 ? measured : tpl.fallbackSeconds;
+    const durationInFrames = Math.max(
+      45,
+      Math.round((spokenSec + 0.6) * VIDEO_FPS)
+    );
     const speechFrames = Math.max(
-      30,
-      Math.min(durationInFrames - 10, Math.round(spokenSec * VIDEO_FPS))
+      24,
+      Math.min(durationInFrames - 8, Math.round(spokenSec * VIDEO_FPS))
     );
 
     const beat: ComputedBeat = {
@@ -487,6 +477,11 @@ const buildComputedBeats = (
     cursor += durationInFrames;
     return beat;
   });
+
+  return {
+    beats,
+    totalFrames: Math.max(60, cursor),
+  };
 };
 
 const SceneBackdrop: React.FC<{ location: LocationId; localFrame: number }> = ({
@@ -498,7 +493,13 @@ const SceneBackdrop: React.FC<{ location: LocationId; localFrame: number }> = ({
   if (location === "ayurvedic_shop") {
     return (
       <svg viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%", position: "absolute" }}>
-        <rect width="1920" height="1080" fill="#F6E6C6" />
+        <defs>
+          <linearGradient id="shopWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FBE8C8" />
+            <stop offset="100%" stopColor="#E7C996" />
+          </linearGradient>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#shopWall)" />
         {[175, 365, 555].map((yPos, idx) => (
           <g key={idx}>
             <rect x="80" y={yPos} width="1760" height="22" fill="#6D3B1E" stroke="#3E1F0D" strokeWidth="3" />
@@ -551,9 +552,9 @@ const SceneBackdrop: React.FC<{ location: LocationId; localFrame: number }> = ({
         <rect x="280" y="195" width="60" height="75" fill="#DC2626" stroke="#450A0A" strokeWidth="3" />
         <rect x="360" y="210" width="55" height="60" fill="#B45309" rx="12" />
         <rect x="0" y="820" width="1920" height="260" fill="#D6D3D1" />
-        <rect x="260" y="750" width="1180" height="55" rx="12" fill="#92400E" stroke="#451A03" strokeWidth="4" />
+        <rect x="260" y="750" width="1360" height="55" rx="12" fill="#92400E" stroke="#451A03" strokeWidth="4" />
         <rect x="310" y="805" width="24" height="120" fill="#451A03" />
-        <rect x="1360" y="805" width="24" height="120" fill="#451A03" />
+        <rect x="1540" y="805" width="24" height="120" fill="#451A03" />
       </svg>
     );
   }
@@ -607,492 +608,3 @@ const SceneBackdrop: React.FC<{ location: LocationId; localFrame: number }> = ({
         <rect x="520" y="310" width="20" height="440" fill="#78350F" />
         <rect x="1380" y="310" width="20" height="440" fill="#78350F" />
         <rect x="0" y="720" width="1920" height="360" fill="#A3E635" />
-        <rect x="460" y="730" width="1000" height="130" fill="#92400E" stroke="#451A03" strokeWidth="4" />
-        {Array.from({ length: 8 }).map((_, idx) => (
-          <g key={idx} transform={`translate(${520 + idx * 112}, 675)`}>
-            <ellipse cx="28" cy="36" rx="28" ry="24" fill="#C2410C" stroke="#291512" strokeWidth="3" />
-            <rect x="10" y="8" width="36" height="12" rx="4" fill="#FACC15" />
-          </g>
-        ))}
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%", position: "absolute" }}>
-      <rect width="1920" height="800" fill="#F1F5F9" />
-      <rect x="260" y="180" width="260" height="200" fill="#E2E8F0" stroke="#475569" strokeWidth="8" />
-      <rect x="1360" y="170" width="340" height="280" fill="#93C5FD" stroke="#334155" strokeWidth="8" />
-      <rect x="0" y="800" width="1920" height="280" fill="#CBD5E1" />
-      <rect x="240" y="690" width="760" height="140" rx="16" fill="#7C2D12" />
-      <rect x="260" y="650" width="720" height="55" rx="12" fill="#F8FAFC" />
-    </svg>
-  );
-};
-
-interface RoleAppearance {
-  gender: GenderType;
-  skin: string;
-  hair: string;
-  top: string;
-  sleeve: string;
-  bottom: string;
-  accent: string;
-  bindi: boolean;
-  glasses: boolean;
-  mustache: boolean;
-}
-
-const getRoleAppearance = (role: CharacterRole): RoleAppearance => {
-  switch (role) {
-    case "mohan":
-      return { gender: "elder_man", skin: "#E0A97B", hair: "#9CA3AF", top: "#B45309", sleeve: "#1E3A8A", bottom: "#F8FAFC", accent: "#FDE68A", bindi: false, glasses: true, mustache: true };
-    case "kamala":
-      return { gender: "woman", skin: "#DDA172", hair: "#9CA3AF", top: "#5B21B6", sleeve: "#5B21B6", bottom: "#D97706", accent: "#FACC15", bindi: true, glasses: false, mustache: false };
-    case "mukul":
-      return { gender: "man", skin: "#DDA172", hair: "#1F2937", top: "#DC2626", sleeve: "#DC2626", bottom: "#334155", accent: "#FEF3C7", bindi: false, glasses: false, mustache: true };
-    case "son2":
-      return { gender: "man", skin: "#D99B6C", hair: "#1F2937", top: "#0284C7", sleeve: "#0284C7", bottom: "#1E293B", accent: "#E0F2FE", bindi: false, glasses: false, mustache: true };
-    case "son3":
-      return { gender: "man", skin: "#DDA172", hair: "#1F2937", top: "#7E22CE", sleeve: "#7E22CE", bottom: "#374151", accent: "#F3E8FF", bindi: false, glasses: false, mustache: true };
-    case "bahu_neha":
-      return { gender: "woman", skin: "#E7B48A", hair: "#111827", top: "#65A30D", sleeve: "#65A30D", bottom: "#DB2777", accent: "#FDE047", bindi: true, glasses: false, mustache: false };
-    case "bahu_shilpa":
-      return { gender: "woman", skin: "#E5AF84", hair: "#111827", top: "#2563EB", sleeve: "#2563EB", bottom: "#F59E0B", accent: "#FEF08A", bindi: true, glasses: false, mustache: false };
-    case "bahu_riya":
-      return { gender: "woman", skin: "#E7B48A", hair: "#111827", top: "#7C3AED", sleeve: "#7C3AED", bottom: "#0D9488", accent: "#FDE68A", bindi: true, glasses: false, mustache: false };
-    case "contractor":
-      return { gender: "man", skin: "#CE9367", hair: "#1F2937", top: "#4B5563", sleeve: "#93C5FD", bottom: "#E5E7EB", accent: "#F9FAFB", bindi: false, glasses: false, mustache: true };
-    case "madam":
-      return { gender: "woman", skin: "#F1C4A0", hair: "#291512", top: "#92400E", sleeve: "#92400E", bottom: "#1F2937", accent: "#FDE68A", bindi: false, glasses: false, mustache: false };
-    case "seema":
-      return { gender: "woman", skin: "#DFA375", hair: "#111827", top: "#DB2777", sleeve: "#DB2777", bottom: "#0F766E", accent: "#FCE7F3", bindi: true, glasses: false, mustache: false };
-  }
-};
-
-const DetailedCharacterRig: React.FC<{
-  actor: ActorSpec;
-  localFrame: number;
-  speechFrames: number;
-}> = ({ actor, localFrame, speechFrames }) => {
-  const app = getRoleAppearance(actor.role);
-  const activelySpeaking = Boolean(actor.isSpeaking) && localFrame <= speechFrames;
-
-  const isSitting = actor.action === "sit_talk" || actor.action === "distress_sit";
-  const isWalking = actor.action === "walk_right" || actor.action === "carry_bricks";
-
-  const walkOffsetX = isWalking ? ((localFrame * 2.0) % 520) - 140 : 0;
-  const strideAngle = isWalking ? Math.sin(localFrame * 0.24) * 18 : 0;
-  const stepBounce = isWalking ? Math.abs(Math.sin(localFrame * 0.24)) * 9 : 0;
-
-  const talkBob = activelySpeaking
-    ? Math.sin(localFrame * 0.44) * 5.5
-    : Math.sin(localFrame * 0.12) * 1.8;
-  const headTilt = activelySpeaking
-    ? Math.sin(localFrame * 0.27) * 4
-    : actor.action === "distress_sit"
-    ? 8
-    : 0;
-
-  const syllableWave = activelySpeaking ? Math.abs(Math.sin(localFrame * 0.68)) : 0;
-  const mouthRy = activelySpeaking ? 1.5 + syllableWave * 5.5 : 1.0;
-
-  const rightArmAngle =
-    actor.action === "stir_pot"
-      ? 38 + Math.sin(localFrame * 0.35) * 18
-      : actor.action === "hold_phone"
-      ? -25
-      : actor.action === "distress_sit"
-      ? -15
-      : actor.action === "handover_cash"
-      ? 25
-      : activelySpeaking
-      ? 48 + Math.sin(localFrame * 0.32) * 16
-      : 78;
-
-  const leftArmAngle =
-    actor.action === "distress_sit"
-      ? -15
-      : actor.action === "carry_bricks"
-      ? 10
-      : activelySpeaking
-      ? 72 + Math.cos(localFrame * 0.25) * 8
-      : 82;
-
-  const flipX = actor.facing === "left" ? -1 : 1;
-  const scale = Math.max(0.1, actor.scale ?? 1);
-
-  return (
-    <g transform={`translate(${actor.x + walkOffsetX}, ${actor.y - stepBounce}) scale(${scale})`}>
-      <g transform={`scale(${flipX}, 1)`}>
-        {isSitting ? (
-          <g>
-            <path
-              d="M -86 -6 Q 0 -78 86 -6 Z"
-              fill={app.bottom}
-              stroke="#1F2937"
-              strokeWidth="4"
-            />
-            {app.gender === "woman" && (
-              <path
-                d="M -68 -14 Q 0 -58 68 -14"
-                fill="none"
-                stroke={app.accent}
-                strokeWidth="7"
-              />
-            )}
-          </g>
-        ) : (
-          <g>
-            <path
-              d="M -38 -150 L -14 -150 L -10 -12 L -36 -12 Z"
-              fill={app.bottom}
-              stroke="#1F2937"
-              strokeWidth="4"
-              transform={`rotate(${strideAngle}, -24, -150)`}
-            />
-            <path
-              d="M 12 -150 L 36 -150 L 38 -12 L 12 -12 Z"
-              fill={app.bottom}
-              stroke="#1F2937"
-              strokeWidth="4"
-              transform={`rotate(${-strideAngle}, 24, -150)`}
-            />
-            <ellipse cx="-24" cy="-8" rx="18" ry="8" fill="#292524" />
-            <ellipse cx="24" cy="-8" rx="18" ry="8" fill="#292524" />
-          </g>
-        )}
-
-        <g transform={`translate(0, ${talkBob})`}>
-          <g transform={`translate(-38, ${isSitting ? -172 : -282}) rotate(${leftArmAngle})`}>
-            <rect
-              x="-66"
-              y="-10"
-              width="70"
-              height="20"
-              rx="10"
-              fill={app.sleeve}
-              stroke="#1F2937"
-              strokeWidth="3.5"
-            />
-            <circle cx="-70" cy="0" r="11" fill={app.skin} stroke="#1F2937" strokeWidth="3" />
-          </g>
-
-          <path
-            d={
-              isSitting
-                ? "M -54 -195 Q 0 -212 54 -195 L 62 -52 L -62 -52 Z"
-                : "M -54 -310 Q 0 -328 54 -310 L 62 -148 L -62 -148 Z"
-            }
-            fill={app.top}
-            stroke="#1F2937"
-            strokeWidth="4"
-          />
-
-          {app.gender === "woman" ? (
-            <path
-              d={isSitting ? "M -48 -192 L 42 -55" : "M -48 -305 L 42 -152"}
-              stroke={app.accent}
-              strokeWidth="12"
-              strokeLinecap="round"
-              opacity="0.85"
-            />
-          ) : (
-            <path
-              d={
-                isSitting
-                  ? "M -18 -202 L -18 -54 M 18 -202 L 18 -54"
-                  : "M -18 -318 L -18 -150 M 18 -318 L 18 -150"
-              }
-              stroke={app.accent}
-              strokeWidth="4"
-              opacity="0.7"
-            />
-          )}
-
-          <g transform={`translate(40, ${isSitting ? -172 : -282}) rotate(${rightArmAngle})`}>
-            <rect
-              x="0"
-              y="-10"
-              width="74"
-              height="20"
-              rx="10"
-              fill={app.sleeve}
-              stroke="#1F2937"
-              strokeWidth="3.5"
-            />
-            <circle cx="78" cy="0" r="11.5" fill={app.skin} stroke="#1F2937" strokeWidth="3" />
-            {actor.action === "hold_phone" && (
-              <rect x="72" y="-22" width="15" height="28" rx="4" fill="#111827" />
-            )}
-            {actor.action === "handover_cash" && (
-              <rect x="72" y="-12" width="38" height="20" rx="3" fill="#16A34A" stroke="#14532D" strokeWidth="2" />
-            )}
-          </g>
-
-          {actor.action === "carry_bricks" && (
-            <g transform="translate(0, -342)">
-              <ellipse cx="0" cy="0" rx="54" ry="18" fill="#92400E" stroke="#451A03" strokeWidth="3.5" />
-              <rect x="-34" y="-22" width="30" height="16" fill="#DC2626" stroke="#450A0A" strokeWidth="2" />
-              <rect x="4" y="-22" width="30" height="16" fill="#B91C1C" stroke="#450A0A" strokeWidth="2" />
-            </g>
-          )}
-
-          <g transform={`translate(0, ${isSitting ? -246 : -362}) rotate(${headTilt})`}>
-            <rect x="-12" y="34" width="24" height="22" rx="8" fill={app.skin} stroke="#1F2937" strokeWidth="3" />
-
-            {app.gender === "woman" ? (
-              <g>
-                <circle cx="-24" cy="-8" r="44" fill={app.hair} />
-                <path d="M -34 12 Q -52 65 -36 118" stroke={app.hair} strokeWidth="18" fill="none" strokeLinecap="round" />
-              </g>
-            ) : (
-              <circle cx="-14" cy="-14" r="42" fill={app.hair} />
-            )}
-
-            <ellipse
-              cx="0"
-              cy="0"
-              rx="40"
-              ry="46"
-              fill={app.skin}
-              stroke="#1F2937"
-              strokeWidth="4"
-            />
-
-            <path
-              d="M -40 -10 Q 0 -56 40 -10 Q 18 -32 -40 -10 Z"
-              fill={app.hair}
-            />
-
-            <line
-              x1="4"
-              y1="-16"
-              x2="24"
-              y2={activelySpeaking ? -19 : -15}
-              stroke="#1F2937"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-
-            <ellipse cx="14" cy="-6" rx="6.5" ry="7.5" fill="#FFFFFF" stroke="#1F2937" strokeWidth="2.5" />
-            <circle cx="16" cy="-6" r="3.8" fill="#111827" />
-            <circle cx="17.5" cy="-8" r="1.4" fill="#FFFFFF" />
-
-            {app.glasses && (
-              <circle cx="15" cy="-6" r="13.5" fill="none" stroke="#1F2937" strokeWidth="3" />
-            )}
-
-            {app.bindi && <circle cx="25" cy="-16" r="3.5" fill="#DC2626" />}
-
-            {app.mustache && (
-              <path
-                d="M 4 12 Q 17 6 29 13"
-                stroke={app.hair}
-                strokeWidth="4.5"
-                fill="none"
-                strokeLinecap="round"
-              />
-            )}
-
-            <ellipse
-              cx="15"
-              cy="22"
-              rx={activelySpeaking ? 9 : 7}
-              ry={mouthRy}
-              fill={activelySpeaking ? "#7F1D1D" : "none"}
-              stroke="#1F2937"
-              strokeWidth="2.5"
-            />
-          </g>
-        </g>
-      </g>
-
-      <g transform={`translate(0, ${isSitting ? -325 : -440})`}>
-        <rect
-          x="-92"
-          y="-22"
-          width="184"
-          height="32"
-          rx="16"
-          fill={activelySpeaking ? "#F59E0B" : "rgba(15, 23, 42, 0.85)"}
-        />
-        <text
-          x="0"
-          y="5"
-          textAnchor="middle"
-          fill={activelySpeaking ? "#111827" : "#F8FAFC"}
-          fontSize="17"
-          fontWeight="bold"
-          fontFamily="'Noto Sans Devanagari', sans-serif"
-        >
-          {actor.name}
-        </text>
-      </g>
-    </g>
-  );
-};
-
-const BeatRenderer: React.FC<{
-  beat: ComputedBeat;
-  hasVoiceover: boolean;
-}> = ({ beat, hasVoiceover }) => {
-  const localFrame = useCurrentFrame();
-
-  const zoom = Math.max(
-    0.5,
-    interpolate(localFrame, [0, beat.durationInFrames], beat.cameraZoom, {
-      extrapolateRight: "clamp",
-    })
-  );
-
-  const panX = interpolate(
-    localFrame,
-    [0, beat.durationInFrames],
-    beat.cameraPanX,
-    { extrapolateRight: "clamp" }
-  );
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#090D16", overflow: "hidden" }}>
-      {hasVoiceover && <Audio src={staticFile(`beat_${beat.id}.mp3`)} />}
-
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          position: "relative",
-          transform: `scale(${zoom}) translateX(${panX}px)`,
-          transformOrigin: "center center",
-        }}
-      >
-        <SceneBackdrop location={beat.location} localFrame={localFrame} />
-
-        <svg
-          viewBox="0 0 1920 1080"
-          style={{
-            width: "100%",
-            height: "100%",
-            position: "absolute",
-            inset: 0,
-          }}
-        >
-          {beat.actors.map((actor, idx) => (
-            <DetailedCharacterRig
-              key={`${beat.id}_${actor.role}_${idx}`}
-              actor={actor}
-              localFrame={localFrame}
-              speechFrames={beat.speechFrames}
-            />
-          ))}
-        </svg>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          left: "50%",
-          bottom: 34,
-          transform: "translateX(-50%)",
-          width: "86%",
-          padding: "18px 28px",
-          borderRadius: 18,
-          backgroundColor: "rgba(9, 13, 22, 0.92)",
-          border: "2.5px solid #F59E0B",
-          color: "#FFFFFF",
-          fontFamily: "'Noto Sans Devanagari', sans-serif",
-          display: "flex",
-          flexDirection: "column",
-          gap: 6,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ fontWeight: 800, fontSize: 18, color: "#FBBF24" }}>
-            BROZ TOON
-          </span>
-          <span
-            style={{
-              fontSize: 16,
-              fontWeight: 700,
-              color: "#38BDF8",
-              backgroundColor: "rgba(56, 189, 248, 0.16)",
-              padding: "2px 10px",
-              borderRadius: 6,
-            }}
-          >
-            {beat.speaker}
-          </span>
-          <span style={{ fontSize: 16, color: "#CBD5E1" }}>{beat.titleTag}</span>
-          <span style={{ marginLeft: "auto", fontSize: 15, color: "#94A3B8" }}>
-            Scene {beat.id}/{BEAT_TEMPLATES.length}
-          </span>
-        </div>
-        <div style={{ fontSize: 24, lineHeight: 1.38, color: "#F8FAFC" }}>
-          {beat.subtitle}
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-export interface FiveBahusStoryProps {
-  hasVoiceover?: boolean;
-}
-
-export const FiveBahusStory: React.FC<FiveBahusStoryProps> = ({
-  hasVoiceover = true,
-}) => {
-  const [durations, setDurations] = useState<Record<string, number> | null>(
-    null
-  );
-  const [handle] = useState<number | null>(() =>
-    hasVoiceover ? delayRender("Load per-beat Hindi voice durations") : null
-  );
-
-  useEffect(() => {
-    if (!hasVoiceover || handle === null) {
-      return;
-    }
-
-    let cancelled = false;
-    fetch(staticFile("audio-durations.json"))
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data && typeof data === "object") {
-          setDurations(data as Record<string, number>);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setDurations(null);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          continueRender(handle);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [hasVoiceover, handle]);
-
-  const beats = buildComputedBeats(durations);
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#090D16" }}>
-      {beats.map((beat) => (
-        <Sequence
-          key={beat.id}
-          from={beat.startFrame}
-          durationInFrames={beat.durationInFrames}
-        >
-          <BeatRenderer beat={beat} hasVoiceover={hasVoiceover} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
-  );
-};
-
-export default FiveBahusStory;
