@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate Section 1 Hindi voiceover
+      - name: Generate Per-Scene Hindi Voiceover Audio
         run: |
           mkdir -p public
           python3 -m venv .venv
@@ -29,23 +29,33 @@ jobs:
           .venv/bin/python - << 'EOF'
           from gtts import gTTS
 
-          lines = [
-              "Gaon ke beech mein Vaidya Mohan Ji ki purani ayurvedic dukaan thi, jahan subah se hi jadibooti aur churna ki khushboo phaili rehti thi.",
-              "Lekin samay ke saath gaon walon ki aadat badalne lagi. Log ab desi jadibooti ke bajay shehar ke clinic aur medical store ki taraf jaane lage the.",
-              "Pitaji, subah se dopahar ho gayi par dukaan mein ek bhi grahak nahi aaya. Pehle roz pachas-saath pudiya banti thi, aaj sirf do chhote order hain.",
-              "Haan pitaji, itni kam kamai mein itne bade parivar ka kharcha aur dukaan ka kiraya kaise chalega? Sab log shehar ki dawaon ke peeche bhaag rahe hain.",
-              "Dhiraj rakho beton. Hamare purkhon ka ayurvedic gyan jad se bimari mitata hai. Mushkil waqt zaroor hai, par sachai aur mehnat kabhi bekaar nahi jaati."
+          beats = [
+              "Gaon mein Vaidya Mohan Ji ki purani ayurvedic dukaan thi, jahan unke paanch bete milkar jadibooti aur churna taiyar karte the.",
+              "Lekin waqt badalne ke saath gaon ke log desi jadibooti chhodkar shehar ke doctor aur medical store ki taraf jaane lage.",
+              "Pitaji, pehle roz pachas-saath pudiya bikti thi, par aaj poore din mein sirf do chhote order aaye hain. Dukaan ka kiraya bhi mushkil ho gaya hai.",
+              "Suniye ji, ghar ka rashan khatam ho raha hai aur dukaan ke kiraye ka notice bhi aa gaya hai. Paanchon bahuein bhi chinta mein hain.",
+              "Majboori mein paanchon bhai shehar mein thekedar ke paas mazdoori karne gaye, lekin kaam poora hone ke baad thekedar bina paise diye bhaag gaya.",
+              "Mukul beta, tum log pareshan mat ho. Jaise-taise karke gaon wapas aa jao, parivar saath rahega to har mushkil ka hal nikal aayega.",
+              "Thand badhne se sabke haath-pair phatne lage hain. Neha bahu, almari se mere pitaji ki purani ayurvedic nuskha kitaab lekar aao.",
+              "Maine kitaab ke nuskhe se mom, sarson tel aur jadibooti ka malham banaya hai, aur Shilpa aur Riya ne genda phool aur aloe vera ki cream taiyar ki hai.",
+              "Besan, haldi, chandan aur gulabjal ka ubtan lagane se sabki twacha nikhhar gayi. Pados ki auratein bhi hamare desi nuskhe maangne lagi hain.",
+              "Pitaji, agar hum saaf-suthri mitti ki handi mein yeh ayurvedic malham aur ubtan taiyar karein, to poore gaon aur shehar mein bech sakte hain.",
+              "Paanchon bahuon ne din-raat mehnat karke bees mitti ki handiyan sajayin, aur gaon ke haat mein pehle hi din saari handiyan bik gayin!",
+              "Madam ji, mere gaon ki paanch bahuon ne shuddh ayurvedic malham aur cream banayi hai. Ek baar lagakar dekhiye, aapki phati ediyan bilkul theek ho jayengi.",
+              "Tum logon ke ayurvedic utpad kamal ke hain! Mujhe do hazaar mitti ki handiyon ka order dena hai, aur yeh lo pachaas hazaar rupaye advance.",
+              "Paanch bahuon ki samajhdari aur parivar ki ekta ne sukhi padi dukaan ko phir se chamka diya. Sach hi hai, ekta aur paramparik gyan se har mushkil jeeti ja sakti hai."
           ]
 
-          gTTS(text=" ".join(lines), lang="hi").save("public/section1_voiceover.mp3")
+          for idx, text in enumerate(beats, start=1):
+              gTTS(text=text, lang="hi").save(f"public/beat_{idx}.mp3")
           EOF
 
-      - name: Render Section 1 Test Video
-        timeout-minutes: 30
-        run: npx remotion render src/index.ts Section1Test out/section1-test.mp4 --concurrency=2
+      - name: Render 10-Minute Five Bahus Video
+        timeout-minutes: 45
+        run: npx remotion render src/index.ts FiveBahusStory10Min out/five-bahus-10min.mp4 --concurrency=2
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: broz-toon-section1
-          path: out/section1-test.mp4
+          name: broz-toon-five-bahus-10min
+          path: out/five-bahus-10min.mp4
