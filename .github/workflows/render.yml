@@ -28,7 +28,7 @@ jobs:
         run: npm ci
 
       - name: Render video
-        run: npx remotion render src/Root.tsx BrozToonSachaiKoJit out/broz-toon-sachai-ko-jit.mp4
+        run: npx remotion render src/index.ts BrozToonSachaiKoJit out/broz-toon-sachai-ko-jit.mp4
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
