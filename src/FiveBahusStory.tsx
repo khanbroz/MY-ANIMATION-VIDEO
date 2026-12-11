@@ -83,7 +83,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "ayurvedic_shop",
     titleTag: "वैद्य मोहन जी की दुकान",
     speaker: "Narrator",
-    subtitle: "गांव में वैद्य मोहन जी की पुरानी आयुर्वेदिक दुकान थी, जहां पांच बेटे जड़ी-बूटी तैयार करते थे।",
+    subtitle:
+      "गांव में वैद्य मोहन जी की पुरानी आयुर्वेदिक दुकान थी, जहां उनके पांच बेटे मिलकर जड़ी-बूटी और चूर्ण तैयार करते थे।",
     cameraZoom: [1.0, 1.05],
     cameraPanX: [0, -18],
     actors: [
@@ -98,7 +99,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "village_road_clinic",
     titleTag: "बदलती आदत और क्लिनिक",
     speaker: "Narrator",
-    subtitle: "समय के साथ गांव के लोग देसी जड़ी-बूटी छोड़कर शहर के डॉक्टर और मेडिकल स्टोर जाने लगे।",
+    subtitle:
+      "लेकिन समय बदलने के साथ गांव के लोग देसी जड़ी-बूटी छोड़कर शहर के डॉक्टर और मेडिकल स्टोर जाने लगे।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [-25, 25],
     actors: [
@@ -112,7 +114,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "ayurvedic_shop",
     titleTag: "कम होते ऑर्डर",
     speaker: "मुकुल",
-    subtitle: "पिताजी, पहले रोज पचास-साठ पुड़िया बिकती थीं, पर आज सिर्फ दो छोटे ऑर्डर आए हैं।",
+    subtitle:
+      "पिताजी, पहले रोज पचास-साठ पुड़िया बिकती थीं, पर आज पूरे दिन में सिर्फ दो छोटे ऑर्डर आए हैं।",
     cameraZoom: [1.03, 1.08],
     cameraPanX: [12, -12],
     actors: [
@@ -127,7 +130,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "ayurvedic_shop",
     titleTag: "किराए की चिंता",
     speaker: "भाई 2",
-    subtitle: "हां पिताजी, इतनी कम कमाई में बड़े परिवार का खर्च और दुकान का किराया कैसे चलेगा?",
+    subtitle:
+      "हां पिताजी, इतनी कम कमाई में बड़े परिवार का खर्च और दुकान का किराया कैसे चलेगा?",
     cameraZoom: [1.02, 1.06],
     cameraPanX: [-10, 10],
     actors: [
@@ -142,7 +146,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "ayurvedic_shop",
     titleTag: "वैद्य जी का भरोसा",
     speaker: "मोहन जी",
-    subtitle: "धीरज रखो बेटों। हमारे पुरखों का आयुर्वेदिक ज्ञान जड़ से बीमारी मिटाता है, मेहनत बेकार नहीं जाती।",
+    subtitle:
+      "धीरज रखो बेटों। हमारे पुरखों का आयुर्वेदिक ज्ञान जड़ से बीमारी मिटाता है, मेहनत कभी बेकार नहीं जाती।",
     cameraZoom: [1.04, 1.08],
     cameraPanX: [0, -15],
     actors: [
@@ -156,7 +161,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "किराए का नोटिस",
     speaker: "कमला देवी",
-    subtitle: "सुनिए जी, घर का राशन खत्म हो रहा है और दुकान के किराए का नोटिस भी आ गया है।",
+    subtitle:
+      "सुनिए जी, घर का राशन खत्म हो रहा है और दुकान के किराए का नोटिस भी आ गया है।",
     cameraZoom: [1.0, 1.05],
     cameraPanX: [0, 18],
     actors: [
@@ -170,7 +176,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "घर की स्थिति",
     speaker: "मोहन जी",
-    subtitle: "किराए और राशन की चिंता मत करो, पहले घर के हालात संभालने का रास्ता निकालना होगा।",
+    subtitle:
+      "किराए और राशन की चिंता मत करो, पहले घर के हालात संभालने का रास्ता निकालना होगा।",
     cameraZoom: [1.03, 1.07],
     cameraPanX: [-12, 12],
     actors: [
@@ -184,7 +191,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "बहुओं की एकजुटता",
     speaker: "नेहा",
-    subtitle: "पांचों बहुएं भी घर की तंगी देखकर चिंतित हैं, पर सब हिम्मत से साथ खड़ी हैं।",
+    subtitle:
+      "पांचों बहुएं भी घर की तंगी देखकर चिंतित हैं, पर सब हिम्मत से साथ खड़ी हैं।",
     cameraZoom: [1.0, 1.05],
     cameraPanX: [15, -15],
     actors: [
@@ -199,7 +207,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "village_road_clinic",
     titleTag: "शहर जाने का फैसला",
     speaker: "मुकुल",
-    subtitle: "गांव में काम नहीं मिल रहा है, इसलिए हम पांचों भाई शहर में ठेकेदार के पास मजदूरी करने जा रहे हैं।",
+    subtitle:
+      "गांव में काम नहीं मिल रहा है, इसलिए हम पांचों भाई शहर में ठेकेदार के पास मजदूरी करने जा रहे हैं।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [-20, 20],
     actors: [
@@ -214,7 +223,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "construction_site",
     titleTag: "निर्माण स्थल पर मेहनत",
     speaker: "Narrator",
-    subtitle: "शहर की इमारत पर पांचों भाइयों ने कई दिन पसीना बहाया और ईंट-सीमेंट ढोने का काम पूरा किया।",
+    subtitle:
+      "शहर की इमारत पर पांचों भाइयों ने कई दिन पसीना बहाया और ईंट-सीमेंट ढोने का काम पूरा किया।",
     cameraZoom: [1.02, 1.08],
     cameraPanX: [-25, 25],
     actors: [
@@ -228,7 +238,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "construction_site",
     titleTag: "ठेकेदार का धोखा",
     speaker: "Narrator",
-    subtitle: "काम खत्म होते ही ठेकेदार गायब हो गया और मालिक ने मजदूरी देने से साफ मना कर दिया।",
+    subtitle:
+      "काम खत्म होते ही ठेकेदार गायब हो गया और मालिक ने मजदूरी देने से साफ मना कर दिया।",
     cameraZoom: [1.03, 1.08],
     cameraPanX: [15, -15],
     actors: [
@@ -242,7 +253,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "construction_site",
     titleTag: "किराए की परेशानी",
     speaker: "मुकुल",
-    subtitle: "अरे मालिक, हमने दिन-रात मेहनत की है, घर लौटने का किराया भी हमारे पास नहीं बचा है।",
+    subtitle:
+      "अरे मालिक, हमने दिन-रात मेहनत की है, घर लौटने का किराया भी हमारे पास नहीं बचा है।",
     cameraZoom: [1.04, 1.09],
     cameraPanX: [-12, 12],
     actors: [
@@ -256,7 +268,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "मां का फोन कॉल",
     speaker: "कमला देवी",
-    subtitle: "मुकुल बेटा, तुम लोग परेशान मत हो। जैसे-तैसे गांव लौट आओ, परिवार साथ रहेगा तो हल निकलेगा।",
+    subtitle:
+      "मुकुल बेटा, तुम लोग परेशान मत हो। जैसे-तैसे गांव लौट आओ, परिवार साथ रहेगा तो हल निकलेगा।",
     cameraZoom: [1.02, 1.06],
     cameraPanX: [0, 15],
     actors: [
@@ -270,7 +283,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "कड़ाके की ठंड और किताब",
     speaker: "मोहन जी",
-    subtitle: "कड़ाके की ठंड में सबके हाथ-पैर फटने लगे हैं। नेहा बहू, अलमारी से पिताजी की पुरानी किताब लाओ।",
+    subtitle:
+      "कड़ाके की ठंड में सबके हाथ-पैर फटने लगे हैं। नेहा बहू, अलमारी से पिताजी की पुरानी किताब लाओ।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [-15, 15],
     actors: [
@@ -284,7 +298,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "courtyard_chulha",
     titleTag: "चूल्हे पर आयुर्वेदिक मलहम",
     speaker: "नेहा",
-    subtitle: "जी पिताजी, मैंने किताब से मोम, सरसों तेल और जड़ी-बूटी का मलहम चूल्हे पर तैयार कर लिया है।",
+    subtitle:
+      "जी पिताजी, मैंने किताब से मोम, सरसों तेल और जड़ी-बूटी का मलहम चूल्हे पर तैयार कर लिया है।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [10, -20],
     actors: [
@@ -298,7 +313,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "courtyard_chulha",
     titleTag: "क्रीम और उबटन की तैयारी",
     speaker: "शिल्पा",
-    subtitle: "और मैंने व रिया ने गेंदा फूल और एलोवेरा मिलाकर ठंड की क्रीम और बेसन-हल्दी का उबटन बनाया है।",
+    subtitle:
+      "और मैंने व रिया ने गेंदा फूल और एलोवेरा मिलाकर ठंड की क्रीम और बेसन-हल्दी का उबटन बनाया है।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [-15, 15],
     actors: [
@@ -312,8 +328,9 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "courtyard_chulha",
     titleTag: "त्वचा में निखार",
     speaker: "रिया",
-    subtitle: "दीदी, उबटन और मलहम लगाने से बच्चों व बड़ों की फटी त्वचा मुलायम और चमकदार हो गई है।",
-    cameraZoom: [1.04, 1.0],
+    subtitle:
+      "दीदी, उबटन और मलहम लगाने से बच्चों व बड़ों की फटी त्वचा मुलायम और चमकदार हो गई है।",
+    cameraZoom: [1.04, 1.01],
     cameraPanX: [15, -15],
     actors: [
       { role: "bahu_riya", name: "रिया", x: 640, y: 900, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: true },
@@ -326,7 +343,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "courtyard_chulha",
     titleTag: "पड़ोसियों की पूछताछ",
     speaker: "सीमा",
-    subtitle: "आंगन में पड़ोसियों ने भी जब यह असर देखा, तो वे भी देसी मलहम और क्रीम के बारे में पूछने लगीं।",
+    subtitle:
+      "आंगन में पड़ोसियों ने भी जब यह असर देखा, तो वे भी देसी मलहम और क्रीम के बारे में पूछने लगीं।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [-18, 18],
     actors: [
@@ -340,7 +358,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "हांडी में बिक्री का सुझाव",
     speaker: "नेहा",
-    subtitle: "पिताजी, अगर हम साफ मिट्टी की हांडी में यह आयुर्वेदिक मलहम और उबटन बेचें तो नया काम चल सकता है।",
+    subtitle:
+      "पिताजी, अगर हम साफ मिट्टी की हांडी में यह आयुर्वेदिक मलहम और उबटन बेचें तो नया काम चल सकता है।",
     cameraZoom: [1.02, 1.07],
     cameraPanX: [12, -12],
     actors: [
@@ -355,7 +374,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "home_room",
     titleTag: "परिवार की सहमति",
     speaker: "मोहन जी",
-    subtitle: "यह विचार बहुत अच्छा है। साफ-सफाई और सच्चाई से बना सामान लोगों का भरोसा जरूर जीतेगा।",
+    subtitle:
+      "यह विचार बहुत अच्छा है। साफ-सफाई और सच्चाई से बना सामान लोगों का भरोसा जरूर जीतेगा।",
     cameraZoom: [1.04, 1.08],
     cameraPanX: [-10, 10],
     actors: [
@@ -370,7 +390,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "village_market",
     titleTag: "हाट में बीस हांडियों की बिक्री",
     speaker: "मुकुल",
-    subtitle: "पांचों बहुओं ने मिलकर बीस मिट्टी की हांडियां सजाईं और गांव के हाट में पहली ही बार में सब बिक गईं।",
+    subtitle:
+      "पांचों बहुओं ने मिलकर बीस मिट्टी की हांडियां सजाईं और गांव के हाट में पहली ही बार में सब बिक गईं।",
     cameraZoom: [1.02, 1.08],
     cameraPanX: [-20, 20],
     actors: [
@@ -385,7 +406,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "city_bedroom",
     titleTag: "शहर की मैडम को सुझाव",
     speaker: "सीमा",
-    subtitle: "मैडम जी, हमारे गांव की पांच बहुओं ने शुद्ध आयुर्वेदिक मलहम बनाया है, इससे फटी एड़ियां ठीक होती हैं।",
+    subtitle:
+      "मैडम जी, हमारे गांव की पांच बहुओं ने शुद्ध आयुर्वेदिक मलहम बनाया है, इससे फटी एड़ियां ठीक होती हैं।",
     cameraZoom: [1.0, 1.06],
     cameraPanX: [0, 18],
     actors: [
@@ -399,7 +421,8 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "courtyard_chulha",
     titleTag: "दो हजार हांडियों का ऑर्डर",
     speaker: "मैडम",
-    subtitle: "सच में इससे आराम मिला है! मुझे दो हजार हांडियों का ऑर्डर देना है, यह लो पचास हजार एडवांस।",
+    subtitle:
+      "सच में इससे आराम मिला है! मुझे दो हजार हांडियों का ऑर्डर देना है, यह लो पचास हजार एडवांस।",
     cameraZoom: [1.02, 1.08],
     cameraPanX: [-12, 12],
     actors: [
@@ -414,8 +437,9 @@ export const BEAT_TEMPLATES: BeatTemplate[] = [
     location: "ayurvedic_shop",
     titleTag: "बदली ससुराल की किस्मत",
     speaker: "Narrator",
-    subtitle: "पांच बहुओं की समझदारी और परिवार की एकता ने किस्मत बदल दी। एकता और परंपरा से हर मुश्किल जीत सकते हैं।",
-    cameraZoom: [1.06, 1.0],
+    subtitle:
+      "पांच बहुओं की समझदारी और परिवार की एकता ने किस्मत बदल दी। एकता और परंपरा से हर मुश्किल जीत सकते हैं।",
+    cameraZoom: [1.06, 1.01],
     cameraPanX: [0, 0],
     actors: [
       { role: "mohan", name: "मोहन जी", x: 460, y: 895, scale: 1.04, facing: "right", action: "stand_talk", isSpeaking: false },
@@ -431,7 +455,8 @@ const buildComputedBeats = (
 ): ComputedBeat[] => {
   const rawSeconds = BEAT_TEMPLATES.map((t) => {
     const measured = durationsSec?.[String(t.id)];
-    const baseSec = typeof measured === "number" && measured > 0 ? measured : t.fallbackSeconds;
+    const baseSec =
+      typeof measured === "number" && measured > 0 ? measured : t.fallbackSeconds;
     return Math.max(4, baseSec + 0.9);
   });
 
@@ -444,17 +469,14 @@ const buildComputedBeats = (
       durationsSec?.[String(tpl.id)] && durationsSec[String(tpl.id)] > 0
         ? durationsSec[String(tpl.id)]
         : tpl.fallbackSeconds;
-    const speechFrames = Math.max(
-      30,
-      Math.min(
-        Math.round(rawSeconds[idx] * scaleFactor * VIDEO_FPS) - 10,
-        Math.round(spokenSec * VIDEO_FPS)
-      )
-    );
     const durationInFrames =
       idx === BEAT_TEMPLATES.length - 1
         ? Math.max(60, TOTAL_DURATION_FRAMES - cursor)
         : Math.max(60, Math.round(rawSeconds[idx] * scaleFactor * VIDEO_FPS));
+    const speechFrames = Math.max(
+      30,
+      Math.min(durationInFrames - 10, Math.round(spokenSec * VIDEO_FPS))
+    );
 
     const beat: ComputedBeat = {
       ...tpl,
@@ -663,7 +685,6 @@ const DetailedCharacterRig: React.FC<{
   const strideAngle = isWalking ? Math.sin(localFrame * 0.24) * 18 : 0;
   const stepBounce = isWalking ? Math.abs(Math.sin(localFrame * 0.24)) * 9 : 0;
 
-  // Natural gentle breathing when silent; lively speech bob + syllable lip-sync when speaking
   const talkBob = activelySpeaking
     ? Math.sin(localFrame * 0.44) * 5.5
     : Math.sin(localFrame * 0.12) * 1.8;
@@ -676,34 +697,34 @@ const DetailedCharacterRig: React.FC<{
   const syllableWave = activelySpeaking ? Math.abs(Math.sin(localFrame * 0.68)) : 0;
   const mouthRy = activelySpeaking ? 1.5 + syllableWave * 5.5 : 1.0;
 
-  // Relaxed resting arm when not speaking unless a dedicated action requires it
   const rightArmAngle =
     actor.action === "stir_pot"
-      ? -36 + Math.sin(localFrame * 0.34) * 20
+      ? 38 + Math.sin(localFrame * 0.35) * 18
       : actor.action === "hold_phone"
-      ? -115
+      ? -25
       : actor.action === "distress_sit"
-      ? -122
+      ? -15
       : actor.action === "handover_cash"
-      ? -42
+      ? 25
       : activelySpeaking
-      ? -34 - Math.sin(localFrame * 0.3) * 14
-      : 10;
+      ? 48 + Math.sin(localFrame * 0.32) * 16
+      : 78;
 
   const leftArmAngle =
     actor.action === "distress_sit"
-      ? -122
+      ? -15
       : actor.action === "carry_bricks"
-      ? -85
-      : 12;
+      ? 10
+      : activelySpeaking
+      ? 72 + Math.cos(localFrame * 0.25) * 8
+      : 82;
 
   const flipX = actor.facing === "left" ? -1 : 1;
-  const scale = actor.scale ?? 1;
+  const scale = Math.max(0.1, actor.scale ?? 1);
 
   return (
     <g transform={`translate(${actor.x + walkOffsetX}, ${actor.y - stepBounce}) scale(${scale})`}>
       <g transform={`scale(${flipX}, 1)`}>
-        {/* Lower Body */}
         {isSitting ? (
           <g>
             <path
@@ -742,9 +763,7 @@ const DetailedCharacterRig: React.FC<{
           </g>
         )}
 
-        {/* Torso + Arms + Head */}
         <g transform={`translate(0, ${talkBob})`}>
-          {/* Back Arm */}
           <g transform={`translate(-38, ${isSitting ? -172 : -282}) rotate(${leftArmAngle})`}>
             <rect
               x="-66"
@@ -759,7 +778,6 @@ const DetailedCharacterRig: React.FC<{
             <circle cx="-70" cy="0" r="11" fill={app.skin} stroke="#1F2937" strokeWidth="3" />
           </g>
 
-          {/* Main Torso (Cardigan / Vest / Sweater / Saree Blouse) */}
           <path
             d={
               isSitting
@@ -771,7 +789,6 @@ const DetailedCharacterRig: React.FC<{
             strokeWidth="4"
           />
 
-          {/* Saree / Cardigan Trim */}
           {app.gender === "woman" ? (
             <path
               d={isSitting ? "M -48 -192 L 42 -55" : "M -48 -305 L 42 -152"}
@@ -782,14 +799,17 @@ const DetailedCharacterRig: React.FC<{
             />
           ) : (
             <path
-              d={isSitting ? "M -18 -202 L -18 -54 M 18 -202 L 18 -54" : "M -18 -318 L -18 -150 M 18 -318 L 18 -150"}
+              d={
+                isSitting
+                  ? "M -18 -202 L -18 -54 M 18 -202 L 18 -54"
+                  : "M -18 -318 L -18 -150 M 18 -318 L 18 -150"
+              }
               stroke={app.accent}
               strokeWidth="4"
               opacity="0.7"
             />
           )}
 
-          {/* Front Gesture Arm */}
           <g transform={`translate(40, ${isSitting ? -172 : -282}) rotate(${rightArmAngle})`}>
             <rect
               x="0"
@@ -810,7 +830,6 @@ const DetailedCharacterRig: React.FC<{
             )}
           </g>
 
-          {/* Brick Basket on Shoulder */}
           {actor.action === "carry_bricks" && (
             <g transform="translate(0, -342)">
               <ellipse cx="0" cy="0" rx="54" ry="18" fill="#92400E" stroke="#451A03" strokeWidth="3.5" />
@@ -819,11 +838,9 @@ const DetailedCharacterRig: React.FC<{
             </g>
           )}
 
-          {/* Neck & Head */}
           <g transform={`translate(0, ${isSitting ? -246 : -362}) rotate(${headTilt})`}>
             <rect x="-12" y="34" width="24" height="22" rx="8" fill={app.skin} stroke="#1F2937" strokeWidth="3" />
 
-            {/* Hair / Braid / Bun */}
             {app.gender === "woman" ? (
               <g>
                 <circle cx="-24" cy="-8" r="44" fill={app.hair} />
@@ -833,7 +850,6 @@ const DetailedCharacterRig: React.FC<{
               <circle cx="-14" cy="-14" r="42" fill={app.hair} />
             )}
 
-            {/* Face */}
             <ellipse
               cx="0"
               cy="0"
@@ -844,13 +860,11 @@ const DetailedCharacterRig: React.FC<{
               strokeWidth="4"
             />
 
-            {/* Top Hair Crown */}
             <path
               d="M -40 -10 Q 0 -56 40 -10 Q 18 -32 -40 -10 Z"
               fill={app.hair}
             />
 
-            {/* Eyebrows */}
             <line
               x1="4"
               y1="-16"
@@ -861,20 +875,16 @@ const DetailedCharacterRig: React.FC<{
               strokeLinecap="round"
             />
 
-            {/* Eye */}
             <ellipse cx="14" cy="-6" rx="6.5" ry="7.5" fill="#FFFFFF" stroke="#1F2937" strokeWidth="2.5" />
             <circle cx="16" cy="-6" r="3.8" fill="#111827" />
             <circle cx="17.5" cy="-8" r="1.4" fill="#FFFFFF" />
 
-            {/* Glasses for Mohan Ji */}
             {app.glasses && (
               <circle cx="15" cy="-6" r="13.5" fill="none" stroke="#1F2937" strokeWidth="3" />
             )}
 
-            {/* Bindi for Women */}
             {app.bindi && <circle cx="25" cy="-16" r="3.5" fill="#DC2626" />}
 
-            {/* Mustache for Men */}
             {app.mustache && (
               <path
                 d="M 4 12 Q 17 6 29 13"
@@ -885,7 +895,6 @@ const DetailedCharacterRig: React.FC<{
               />
             )}
 
-            {/* Lip-Sync Mouth */}
             <ellipse
               cx="15"
               cy="22"
@@ -899,7 +908,6 @@ const DetailedCharacterRig: React.FC<{
         </g>
       </g>
 
-      {/* Name Pill */}
       <g transform={`translate(0, ${isSitting ? -325 : -440})`}>
         <rect
           x="-92"
@@ -911,11 +919,12 @@ const DetailedCharacterRig: React.FC<{
         />
         <text
           x="0"
-          y="0"
+          y="5"
           textAnchor="middle"
           fill={activelySpeaking ? "#111827" : "#F8FAFC"}
           fontSize="17"
           fontWeight="bold"
+          fontFamily="'Noto Sans Devanagari', sans-serif"
         >
           {actor.name}
         </text>
@@ -930,11 +939,11 @@ const BeatRenderer: React.FC<{
 }> = ({ beat, hasVoiceover }) => {
   const localFrame = useCurrentFrame();
 
-  const zoom = interpolate(
-    localFrame,
-    [0, beat.durationInFrames],
-    beat.cameraZoom,
-    { extrapolateRight: "clamp" }
+  const zoom = Math.max(
+    0.5,
+    interpolate(localFrame, [0, beat.durationInFrames], beat.cameraZoom, {
+      extrapolateRight: "clamp",
+    })
   );
 
   const panX = interpolate(
@@ -979,7 +988,6 @@ const BeatRenderer: React.FC<{
         </svg>
       </div>
 
-      {/* Subtitle Bar */}
       <div
         style={{
           position: "absolute",
@@ -992,7 +1000,7 @@ const BeatRenderer: React.FC<{
           backgroundColor: "rgba(9, 13, 22, 0.92)",
           border: "2.5px solid #F59E0B",
           color: "#FFFFFF",
-          fontFamily: "sans-serif",
+          fontFamily: "'Noto Sans Devanagari', sans-serif",
           display: "flex",
           flexDirection: "column",
           gap: 6,
@@ -1034,30 +1042,40 @@ export interface FiveBahusStoryProps {
 export const FiveBahusStory: React.FC<FiveBahusStoryProps> = ({
   hasVoiceover = true,
 }) => {
-  const [durations, setDurations] = useState<Record<string, number> | null>(null);
+  const [durations, setDurations] = useState<Record<string, number> | null>(
+    null
+  );
   const [handle] = useState<number | null>(() =>
     hasVoiceover ? delayRender("Load per-beat Hindi voice durations") : null
   );
 
   useEffect(() => {
-    if (!hasVoiceover) {
+    if (!hasVoiceover || handle === null) {
       return;
     }
+
+    let cancelled = false;
     fetch(staticFile("audio-durations.json"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && typeof data === "object") {
+        if (!cancelled && data && typeof data === "object") {
           setDurations(data as Record<string, number>);
         }
       })
       .catch(() => {
-        setDurations(null);
+        if (!cancelled) {
+          setDurations(null);
+        }
       })
       .finally(() => {
-        if (handle !== null) {
+        if (!cancelled) {
           continueRender(handle);
         }
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [hasVoiceover, handle]);
 
   const beats = buildComputedBeats(durations);
