@@ -608,3 +608,991 @@ const SceneBackdrop: React.FC<{ location: LocationId; localFrame: number }> = ({
         <rect x="520" y="310" width="20" height="440" fill="#78350F" />
         <rect x="1380" y="310" width="20" height="440" fill="#78350F" />
         <rect x="0" y="720" width="1920" height="360" fill="#A3E635" />
+        <rect x="460" y="730" width="1000" height="130" fill="#92400E" stroke="#451A03" strokeWidth="4" />
+        {Array.from({ length: 10 }).map((_, idx) => (
+          <g key={idx} transform={`translate(${500 + idx * 92}, 672)`}>
+            <ellipse cx="26" cy="36" rx="26" ry="23" fill="#C2410C" stroke="#291512" strokeWidth="3" />
+            <rect x="8" y="8" width="36" height="12" rx="4" fill="#FACC15" />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%", position: "absolute" }}>
+      <rect width="1920" height="800" fill="#F1F5F9" />
+      <rect x="260" y="180" width="260" height="200" fill="#E2E8F0" stroke="#475569" strokeWidth="8" />
+      <rect x="1360" y="170" width="340" height="280" fill="#93C5FD" stroke="#334155" strokeWidth="8" />
+      <rect x="0" y="800" width="1920" height="280" fill="#CBD5E1" />
+      <rect x="240" y="690" width="760" height="140" rx="16" fill="#7C2D12" />
+      <rect x="260" y="650" width="720" height="55" rx="12" fill="#F8FAFC" />
+    </svg>
+  );
+};
+
+interface RoleAppearance {
+  gender: GenderType;
+  skin: string;
+  skinShadow: string;
+  hair: string;
+  top: string;
+  topShadow: string;
+  sleeve: string;
+  bottom: string;
+  accent: string;
+  gamchha: boolean;
+  pouch: boolean;
+  palluOverHead: boolean;
+  bindi: boolean;
+  glasses: boolean;
+  mustache: boolean;
+  wrinkles: boolean;
+}
+
+const getRoleAppearance = (role: CharacterRole): RoleAppearance => {
+  switch (role) {
+    case "mohan":
+      return {
+        gender: "elder_man",
+        skin: "#D99B6C",
+        skinShadow: "#B67648",
+        hair: "#E5E7EB",
+        top: "#F4EAD2",
+        topShadow: "#DDD0B0",
+        sleeve: "#EFE3C6",
+        bottom: "#F8F3E6",
+        accent: "#E2D2B5",
+        gamchha: true,
+        pouch: false,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: true,
+        wrinkles: true,
+      };
+    case "kamala":
+      return {
+        gender: "woman",
+        skin: "#E2A679",
+        skinShadow: "#C28356",
+        hair: "#272324",
+        top: "#C65D24",
+        topShadow: "#9E4314",
+        sleeve: "#B34E1B",
+        bottom: "#C65D24",
+        accent: "#F4B43A",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: true,
+        bindi: true,
+        glasses: false,
+        mustache: false,
+        wrinkles: true,
+      };
+    case "mukul":
+      return {
+        gender: "man",
+        skin: "#DF9F70",
+        skinShadow: "#BC7B4D",
+        hair: "#1F1D20",
+        top: "#7FB3CE",
+        topShadow: "#5E92AE",
+        sleeve: "#75A9C4",
+        bottom: "#E9DFC4",
+        accent: "#9C734B",
+        gamchha: false,
+        pouch: true,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+    case "son2":
+      return {
+        gender: "man",
+        skin: "#D9986A",
+        skinShadow: "#B57448",
+        hair: "#1F1D20",
+        top: "#4B86B4",
+        topShadow: "#356891",
+        sleeve: "#467FA9",
+        bottom: "#E5DEC9",
+        accent: "#8C6239",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: true,
+        wrinkles: false,
+      };
+    case "son3":
+      return {
+        gender: "man",
+        skin: "#DDA072",
+        skinShadow: "#B97A4E",
+        hair: "#231F20",
+        top: "#6E9E75",
+        topShadow: "#4F7D56",
+        sleeve: "#65946C",
+        bottom: "#EAE2CE",
+        accent: "#7C5836",
+        gamchha: true,
+        pouch: false,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: true,
+        wrinkles: false,
+      };
+    case "bahu_neha":
+      return {
+        gender: "woman",
+        skin: "#EAB78E",
+        skinShadow: "#C99168",
+        hair: "#1C1917",
+        top: "#2E8B57",
+        topShadow: "#1F663E",
+        sleeve: "#297D4E",
+        bottom: "#2E8B57",
+        accent: "#FACC15",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: true,
+        bindi: true,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+    case "bahu_shilpa":
+      return {
+        gender: "woman",
+        skin: "#E7B288",
+        skinShadow: "#C58D63",
+        hair: "#1C1917",
+        top: "#2B6CB0",
+        topShadow: "#1E4E8C",
+        sleeve: "#26609E",
+        bottom: "#2B6CB0",
+        accent: "#F6AD55",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: true,
+        bindi: true,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+    case "bahu_riya":
+      return {
+        gender: "woman",
+        skin: "#EAB890",
+        skinShadow: "#C89269",
+        hair: "#1C1917",
+        top: "#B83280",
+        topShadow: "#8C2260",
+        sleeve: "#A62B73",
+        bottom: "#B83280",
+        accent: "#FDE047",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: true,
+        bindi: true,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+    case "contractor":
+      return {
+        gender: "man",
+        skin: "#CE9164",
+        skinShadow: "#A96E44",
+        hair: "#1F2937",
+        top: "#E2E8F0",
+        topShadow: "#CBD5E1",
+        sleeve: "#CBD5E1",
+        bottom: "#334155",
+        accent: "#94A3B8",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: true,
+        wrinkles: false,
+      };
+    case "madam":
+      return {
+        gender: "woman",
+        skin: "#F2C6A2",
+        skinShadow: "#D2A07B",
+        hair: "#291815",
+        top: "#7C2D12",
+        topShadow: "#581E0B",
+        sleeve: "#6C260F",
+        bottom: "#1E293B",
+        accent: "#FBBF24",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: false,
+        bindi: false,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+    case "seema":
+      return {
+        gender: "woman",
+        skin: "#E1A477",
+        skinShadow: "#BF8155",
+        hair: "#1F1D20",
+        top: "#D9467A",
+        topShadow: "#AD315D",
+        sleeve: "#C73D6E",
+        bottom: "#D9467A",
+        accent: "#FDE68A",
+        gamchha: false,
+        pouch: false,
+        palluOverHead: true,
+        bindi: true,
+        glasses: false,
+        mustache: false,
+        wrinkles: false,
+      };
+  }
+};
+
+const DetailedCharacterRig: React.FC<{
+  actor: ActorSpec;
+  localFrame: number;
+  speechFrames: number;
+}> = ({ actor, localFrame, speechFrames }) => {
+  const app = getRoleAppearance(actor.role);
+  const activelySpeaking = Boolean(actor.isSpeaking) && localFrame <= speechFrames;
+
+  const isSitting = actor.action === "sit_talk" || actor.action === "distress_sit";
+  const isWalking = actor.action === "walk_right" || actor.action === "carry_bricks";
+
+  const walkOffsetX = isWalking ? ((localFrame * 2.0) % 520) - 140 : 0;
+  const strideAngle = isWalking ? Math.sin(localFrame * 0.24) * 16 : 0;
+  const stepBounce = isWalking ? Math.abs(Math.sin(localFrame * 0.24)) * 7 : 0;
+
+  const talkBob = activelySpeaking
+    ? Math.sin(localFrame * 0.42) * 3.5
+    : Math.sin(localFrame * 0.1) * 1.4;
+  const headTilt = activelySpeaking
+    ? Math.sin(localFrame * 0.24) * 2.5
+    : actor.action === "distress_sit"
+    ? 6
+    : 0;
+
+  const blinkCycle = localFrame % 110;
+  const isBlinking = blinkCycle > 104;
+
+  const syllableWave = activelySpeaking ? Math.abs(Math.sin(localFrame * 0.65)) : 0;
+  const mouthOpen = activelySpeaking ? 1.5 + syllableWave * 5.2 : 0;
+
+  // Natural downward-resting arm angles (0 deg = +X right, 90 deg = +Y straight down)
+  const rightArmAngle =
+    actor.action === "stir_pot"
+      ? 42 + Math.sin(localFrame * 0.34) * 16
+      : actor.action === "hold_phone"
+      ? -18
+      : actor.action === "distress_sit"
+      ? 18
+      : actor.action === "handover_cash"
+      ? 24
+      : activelySpeaking
+      ? 52 + Math.sin(localFrame * 0.3) * 14
+      : 82;
+
+  const leftArmAngle =
+    actor.action === "distress_sit"
+      ? 162
+      : actor.action === "carry_bricks"
+      ? 145
+      : activelySpeaking
+      ? 96 + Math.cos(localFrame * 0.24) * 6
+      : 98;
+
+  const flipX = actor.facing === "left" ? -1 : 1;
+  const scale = Math.max(0.1, actor.scale ?? 1);
+  const ink = "#231815";
+
+  return (
+    <g transform={`translate(${actor.x + walkOffsetX}, ${actor.y - stepBounce}) scale(${scale})`}>
+      <g transform={`scale(${flipX}, 1)`}>
+        {/* Ground Shadow */}
+        <ellipse cx="0" cy="4" rx="76" ry="13" fill="rgba(15, 23, 42, 0.24)" />
+
+        {/* Lower Body / Legs / Saree Skirt / Dhoti */}
+        {isSitting ? (
+          <g>
+            {/* Seated Wooden Bench / Charpai */}
+            <rect x="-92" y="-76" width="184" height="18" rx="6" fill="#8B5A2B" stroke={ink} strokeWidth="3.5" />
+            <rect x="-78" y="-58" width="14" height="58" fill="#5C3A1B" stroke={ink} strokeWidth="3" />
+            <rect x="64" y="-58" width="14" height="58" fill="#5C3A1B" stroke={ink} strokeWidth="3" />
+
+            {/* Seated Thighs & Lower Legs */}
+            {app.gender === "woman" ? (
+              <g>
+                <path
+                  d="M -52 -84 L 52 -84 L 62 -14 L -62 -14 Z"
+                  fill={app.bottom}
+                  stroke={ink}
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M -16 -84 L -24 -14 M 12 -84 L 18 -14"
+                  stroke={app.topShadow}
+                  strokeWidth="3"
+                />
+                <rect x="-60" y="-24" width="120" height="10" fill={app.accent} stroke={ink} strokeWidth="2.5" />
+              </g>
+            ) : (
+              <g>
+                <rect x="-50" y="-86" width="44" height="72" rx="14" fill={app.bottom} stroke={ink} strokeWidth="3.5" />
+                <rect x="6" y="-86" width="44" height="72" rx="14" fill={app.bottom} stroke={ink} strokeWidth="3.5" />
+                <path d="M -28 -78 Q -18 -46 -28 -18 M 28 -78 Q 18 -46 28 -18" stroke={app.topShadow} strokeWidth="2.5" fill="none" />
+              </g>
+            )}
+
+            {/* Sandals / Feet */}
+            <ellipse cx="-30" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+            <path d="M -46 -8 Q -30 -16 -14 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+            <ellipse cx="30" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+            <path d="M 14 -8 Q 30 -16 46 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+          </g>
+        ) : app.gender === "woman" ? (
+          /* Standing Saree Lower Skirt with Pleats & Gold Border */
+          <g>
+            <path
+              d="M -54 -175 L 54 -175 L 64 -16 L -64 -16 Z"
+              fill={app.bottom}
+              stroke={ink}
+              strokeWidth="3.5"
+            />
+            <path
+              d="M -18 -172 L -24 -18 M 0 -172 L 0 -18 M 18 -172 L 24 -18"
+              stroke={app.topShadow}
+              strokeWidth="3"
+            />
+            <rect x="-63" y="-30" width="126" height="14" fill={app.accent} stroke={ink} strokeWidth="3" />
+            {/* Sandals */}
+            <ellipse cx="-28" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+            <path d="M -44 -8 Q -28 -16 -12 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+            <ellipse cx="28" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+            <path d="M 12 -8 Q 28 -16 44 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+          </g>
+        ) : (
+          /* Standing Men: Pleated Dhoti or Kurta-Pajama with Sandals */
+          <g>
+            <g transform={`rotate(${strideAngle}, -26, -165)`}>
+              <path
+                d={
+                  app.role === "mohan"
+                    ? "M -48 -172 Q -56 -95 -40 -26 L -10 -26 Q -4 -95 -12 -172 Z"
+                    : "M -44 -172 L -12 -172 L -14 -24 L -42 -24 Z"
+                }
+                fill={app.bottom}
+                stroke={ink}
+                strokeWidth="3.5"
+              />
+              <path d="M -32 -156 Q -22 -95 -30 -34" stroke={app.accent} strokeWidth="2.5" fill="none" />
+              <rect x="-38" y="-26" width="22" height="16" fill={app.skin} stroke={ink} strokeWidth="2.5" />
+              <ellipse cx="-27" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+              <path d="M -44 -8 Q -27 -16 -10 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+            </g>
+
+            <g transform={`rotate(${-strideAngle}, 26, -165)`}>
+              <path
+                d={
+                  app.role === "mohan"
+                    ? "M 12 -172 Q 4 -95 10 -26 L 40 -26 Q 56 -95 48 -172 Z"
+                    : "M 12 -172 L 44 -172 L 42 -24 L 14 -24 Z"
+                }
+                fill={app.bottom}
+                stroke={ink}
+                strokeWidth="3.5"
+              />
+              <path d="M 32 -156 Q 22 -95 30 -34" stroke={app.accent} strokeWidth="2.5" fill="none" />
+              <rect x="16" y="-26" width="22" height="16" fill={app.skin} stroke={ink} strokeWidth="2.5" />
+              <ellipse cx="27" cy="-8" rx="22" ry="9" fill={app.skin} stroke={ink} strokeWidth="3" />
+              <path d="M 10 -8 Q 27 -16 44 -8" stroke="#5C3A1B" strokeWidth="5" fill="none" />
+            </g>
+
+            {/* Center Dhoti Pleat Drape for Elder */}
+            {app.role === "mohan" && (
+              <path
+                d="M -16 -172 L 16 -172 L 10 -48 L 0 -36 L -10 -48 Z"
+                fill={app.bottom}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            )}
+          </g>
+        )}
+
+        {/* Torso + Arms + Head */}
+        <g transform={`translate(0, ${talkBob})`}>
+          {/* Back / Left Arm (natural shoulder joint) */}
+          <g transform={`translate(-48, ${isSitting ? -206 : -308}) rotate(${leftArmAngle})`}>
+            <rect
+              x="0"
+              y="-11"
+              width="78"
+              height="22"
+              rx="11"
+              fill={app.sleeve}
+              stroke={ink}
+              strokeWidth="3.5"
+            />
+            {/* Forearm skin for women / rolled sleeves */}
+            {(app.gender === "woman" || app.role === "mukul") && (
+              <rect
+                x="44"
+                y="-9.5"
+                width="34"
+                height="19"
+                rx="9"
+                fill={app.skin}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            )}
+            {app.gender === "woman" && (
+              <g>
+                <line x1="68" y1="-10" x2="68" y2="10" stroke={app.accent} strokeWidth="3.5" />
+                <line x1="73" y1="-10" x2="73" y2="10" stroke="#DC2626" strokeWidth="3" />
+              </g>
+            )}
+            <ellipse cx="84" cy="0" rx="13" ry="10" fill={app.skin} stroke={ink} strokeWidth="3" />
+          </g>
+
+          {/* Main Torso (Kurta or Saree Blouse + Pallu) */}
+          <path
+            d={
+              isSitting
+                ? "M -54 -222 Q 0 -238 54 -222 L 62 -82 L -62 -82 Z"
+                : "M -54 -325 Q 0 -342 54 -325 L 64 -152 L -64 -152 Z"
+            }
+            fill={app.top}
+            stroke={ink}
+            strokeWidth="3.5"
+          />
+
+          {/* Clothing Details: Saree Pallu OR Kurta Placket/Gamchha/Pouch */}
+          {app.gender === "woman" ? (
+            <g>
+              {/* Diagonal Saree Pallu Drape */}
+              <path
+                d={
+                  isSitting
+                    ? "M 46 -222 L -56 -96 L -34 -82 L 56 -196 Z"
+                    : "M 46 -324 L -58 -164 L -32 -152 L 58 -296 Z"
+                }
+                fill={app.topShadow}
+                stroke={ink}
+                strokeWidth="3"
+              />
+              <line
+                x1={46}
+                y1={isSitting ? -222 : -324}
+                x2={-56}
+                y2={isSitting ? -96 : -164}
+                stroke={app.accent}
+                strokeWidth="8"
+              />
+            </g>
+          ) : (
+            <g>
+              {/* Kurta Center Placket & Buttons */}
+              <rect
+                x="-7"
+                y={isSitting ? -226 : -328}
+                width="14"
+                height="58"
+                rx="4"
+                fill={app.topShadow}
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+              <circle cx="0" cy={isSitting ? -206 : -308} r="2.5" fill={ink} />
+              <circle cx="0" cy={isSitting ? -188 : -290} r="2.5" fill={ink} />
+
+              {/* Fabric Fold Lines */}
+              <path
+                d={
+                  isSitting
+                    ? "M -36 -140 Q -10 -126 18 -136"
+                    : "M -38 -210 Q -8 -194 22 -206 M -26 -182 Q 4 -170 34 -180"
+                }
+                stroke={app.topShadow}
+                strokeWidth="3"
+                fill="none"
+                strokeLinecap="round"
+              />
+
+              {/* Shoulder Gamchha for Mohan Ji / Villager */}
+              {app.gamchha && (
+                <g>
+                  <path
+                    d={
+                      isSitting
+                        ? "M -34 -226 L -40 -144 L -18 -144 L -14 -226 Z"
+                        : "M -34 -328 L -40 -224 L -18 -224 L -14 -328 Z"
+                    }
+                    fill="#EFE6D5"
+                    stroke={ink}
+                    strokeWidth="3"
+                  />
+                  <path
+                    d={
+                      isSitting
+                        ? "M 14 -226 L 18 -144 L 40 -144 L 34 -226 Z"
+                        : "M 14 -328 L 18 -224 L 40 -224 L 34 -328 Z"
+                    }
+                    fill="#EFE6D5"
+                    stroke={ink}
+                    strokeWidth="3"
+                  />
+                </g>
+              )}
+
+              {/* Waist Belt & Pouch for Mukul (Sonu style) */}
+              {app.pouch && (
+                <g transform={`translate(0, ${isSitting ? -136 : -224})`}>
+                  <rect x="-58" y="-5" width="116" height="10" rx="4" fill={app.accent} stroke={ink} strokeWidth="2.5" />
+                  <path
+                    d="M 18 4 Q 10 38 28 42 Q 46 38 38 4 Z"
+                    fill="#A47C52"
+                    stroke={ink}
+                    strokeWidth="3"
+                  />
+                </g>
+              )}
+            </g>
+          )}
+
+          {/* Front / Right Gesture Arm */}
+          <g transform={`translate(48, ${isSitting ? -206 : -308}) rotate(${rightArmAngle})`}>
+            <rect
+              x="0"
+              y="-11"
+              width="78"
+              height="22"
+              rx="11"
+              fill={app.sleeve}
+              stroke={ink}
+              strokeWidth="3.5"
+            />
+            {(app.gender === "woman" || app.role === "mukul") && (
+              <rect
+                x="44"
+                y="-9.5"
+                width="34"
+                height="19"
+                rx="9"
+                fill={app.skin}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            )}
+            {app.gender === "woman" && (
+              <g>
+                <line x1="68" y1="-10" x2="68" y2="10" stroke={app.accent} strokeWidth="3.5" />
+                <line x1="73" y1="-10" x2="73" y2="10" stroke="#DC2626" strokeWidth="3" />
+              </g>
+            )}
+            <ellipse cx="84" cy="0" rx="13" ry="10" fill={app.skin} stroke={ink} strokeWidth="3" />
+
+            {/* Action Props */}
+            {actor.action === "stir_pot" && (
+              <g transform="translate(82, 0)">
+                <line x1="0" y1="0" x2="48" y2="38" stroke="#78350F" strokeWidth="6" strokeLinecap="round" />
+                <ellipse cx="52" cy="42" rx="12" ry="7" fill="#92400E" stroke={ink} strokeWidth="2.5" />
+              </g>
+            )}
+            {actor.action === "hold_phone" && (
+              <rect x="76" y="-22" width="16" height="30" rx="4" fill="#111827" stroke="#64748B" strokeWidth="2" />
+            )}
+            {actor.action === "handover_cash" && (
+              <g transform="translate(76, -14)">
+                <rect x="0" y="0" width="44" height="22" rx="3" fill="#16A34A" stroke="#14532D" strokeWidth="2.5" />
+                <rect x="16" y="0" width="10" height="22" fill="#FEF08A" />
+              </g>
+            )}
+          </g>
+
+          {/* Brick Basket on Shoulder */}
+          {actor.action === "carry_bricks" && (
+            <g transform="translate(0, -356)">
+              <ellipse cx="0" cy="0" rx="54" ry="18" fill="#92400E" stroke="#451A03" strokeWidth="3.5" />
+              <rect x="-34" y="-22" width="30" height="16" fill="#DC2626" stroke="#450A0A" strokeWidth="2" />
+              <rect x="4" y="-22" width="30" height="16" fill="#B91C1C" stroke="#450A0A" strokeWidth="2" />
+            </g>
+          )}
+
+          {/* Expressive Front/3-Quarter Human Head & Face */}
+          <g transform={`translate(0, ${isSitting ? -282 : -385}) rotate(${headTilt})`}>
+            {/* Neck with Jaw Shadow */}
+            <rect x="-15" y="34" width="30" height="26" rx="8" fill={app.skin} stroke={ink} strokeWidth="3.5" />
+            <path d="M -14 38 Q 0 48 14 38 L 14 48 Q 0 56 -14 48 Z" fill={app.skinShadow} />
+
+            {/* Saree Pallu / Ghoonghat Hood behind Head for Traditional Women */}
+            {app.palluOverHead && (
+              <path
+                d="M -52 46 Q -58 -58 0 -62 Q 58 -58 52 46 Z"
+                fill={app.top}
+                stroke={ink}
+                strokeWidth="3.5"
+              />
+            )}
+            {app.palluOverHead && (
+              <path
+                d="M -47 42 Q -52 -52 0 -56 Q 52 -52 47 42"
+                fill="none"
+                stroke={app.accent}
+                strokeWidth="6"
+              />
+            )}
+
+            {/* Ears */}
+            <ellipse cx="-42" cy="4" rx="8" ry="14" fill={app.skin} stroke={ink} strokeWidth="3" />
+            <ellipse cx="42" cy="4" rx="8" ry="14" fill={app.skin} stroke={ink} strokeWidth="3" />
+            {app.gender === "woman" && (
+              <g>
+                <circle cx="-42" cy="14" r="4.5" fill="#FACC15" stroke={ink} strokeWidth="2" />
+                <circle cx="42" cy="14" r="4.5" fill="#FACC15" stroke={ink} strokeWidth="2" />
+              </g>
+            )}
+
+            {/* Sculpted Face with Cheekbones & Chin (Human Jawline, not plain oval) */}
+            <path
+              d="M -41 -14 C -43 -46 -22 -54 0 -54 C 22 -54 43 -46 41 -14 C 40 16 26 44 0 47 C -26 44 -40 16 -41 -14 Z"
+              fill={app.skin}
+              stroke={ink}
+              strokeWidth="3.5"
+            />
+
+            {/* Subtle Cheek / Chin Shading */}
+            <path
+              d="M -28 24 Q 0 42 28 24 Q 16 44 0 45 Q -16 44 -28 24 Z"
+              fill={app.skinShadow}
+              opacity="0.45"
+            />
+
+            {/* Hair / Parting */}
+            {app.gender === "woman" ? (
+              <g>
+                <path
+                  d="M -41 -12 C -40 -44 -18 -54 0 -54 C 18 -54 40 -44 41 -12 C 26 -30 8 -34 0 -26 C -8 -34 -26 -30 -41 -12 Z"
+                  fill={app.hair}
+                  stroke={ink}
+                  strokeWidth="3"
+                />
+                {/* Sindoor in parting for married women */}
+                {app.bindi && <line x1="0" y1="-52" x2="0" y2="-34" stroke="#DC2626" strokeWidth="3.5" />}
+              </g>
+            ) : (
+              <path
+                d="M -43 -12 C -45 -48 -22 -60 0 -58 C 24 -60 45 -48 43 -12 C 34 -32 18 -38 0 -34 C -18 -38 -34 -32 -43 -12 Z"
+                fill={app.hair}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            )}
+
+            {/* Forehead Wrinkles for Elders */}
+            {app.wrinkles && (
+              <g stroke={app.skinShadow} strokeWidth="2" fill="none" strokeLinecap="round">
+                <path d="M -18 -30 Q 0 -33 18 -30" />
+                <path d="M -14 -24 Q 0 -26 14 -24" />
+              </g>
+            )}
+
+            {/* Bindi */}
+            {app.bindi && <circle cx="0" cy="-19" r="3.8" fill="#DC2626" />}
+
+            {/* Left & Right Eyebrows */}
+            <path
+              d={`M -28 ${activelySpeaking ? -18 : -15} Q -17 ${activelySpeaking ? -22 : -19} -7 -15`}
+              stroke={app.role === "mohan" ? "#F3F4F6" : ink}
+              strokeWidth="4"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <path
+              d={`M 7 -15 Q 17 ${activelySpeaking ? -22 : -19} 28 ${activelySpeaking ? -18 : -15}`}
+              stroke={app.role === "mohan" ? "#F3F4F6" : ink}
+              strokeWidth="4"
+              fill="none"
+              strokeLinecap="round"
+            />
+
+            {/* Two Expressive Eyes with Blink */}
+            {isBlinking ? (
+              <g stroke={ink} strokeWidth="3" strokeLinecap="round">
+                <path d="M -25 -6 Q -17 -2 -9 -6" fill="none" />
+                <path d="M 9 -6 Q 17 -2 25 -6" fill="none" />
+              </g>
+            ) : (
+              <g>
+                {/* Left Eye */}
+                <ellipse cx="-17" cy="-6" rx="8" ry="6" fill="#FFFFFF" stroke={ink} strokeWidth="2.5" />
+                <circle cx="-16" cy="-6" r="4.2" fill="#231815" />
+                <circle cx="-14.5" cy="-7.5" r="1.4" fill="#FFFFFF" />
+
+                {/* Right Eye */}
+                <ellipse cx="17" cy="-6" rx="8" ry="6" fill="#FFFFFF" stroke={ink} strokeWidth="2.5" />
+                <circle cx="18" cy="-6" r="4.2" fill="#231815" />
+                <circle cx="19.5" cy="-7.5" r="1.4" fill="#FFFFFF" />
+              </g>
+            )}
+
+            {/* Nose Bridge & Tip */}
+            <path
+              d="M -2 -4 L -4 11 Q 0 15 5 11"
+              stroke={ink}
+              strokeWidth="2.6"
+              fill="none"
+              strokeLinecap="round"
+            />
+
+            {/* White Stubble / Beard Hint for Elder Man */}
+            {app.role === "mohan" && (
+              <path
+                d="M -24 26 Q 0 44 24 26"
+                stroke="#E5E7EB"
+                strokeWidth="5"
+                strokeDasharray="3 4"
+                fill="none"
+                strokeLinecap="round"
+              />
+            )}
+
+            {/* Mustache */}
+            {app.mustache && (
+              <path
+                d="M -21 20 Q -9 12 0 17 Q 9 12 21 20 Q 10 23 0 19 Q -10 23 -21 20 Z"
+                fill={app.role === "mohan" ? "#F8FAFC" : app.hair}
+                stroke={ink}
+                strokeWidth="2.2"
+              />
+            )}
+
+            {/* Mouth & Syllable Lip-Sync */}
+            {activelySpeaking ? (
+              <ellipse
+                cx="0"
+                cy="27"
+                rx="10"
+                ry={Math.max(2, mouthOpen)}
+                fill="#7F1D1D"
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+            ) : (
+              <path
+                d="M -12 25 Q 0 32 12 25"
+                stroke={ink}
+                strokeWidth="3"
+                fill="none"
+                strokeLinecap="round"
+              />
+            )}
+          </g>
+        </g>
+      </g>
+
+      {/* Character Name Pill */}
+      <g transform={`translate(0, ${isSitting ? -362 : -465})`}>
+        <rect
+          x="-92"
+          y="-22"
+          width="184"
+          height="32"
+          rx="16"
+          fill={activelySpeaking ? "#F59E0B" : "rgba(15, 23, 42, 0.88)"}
+        />
+        <text
+          x="0"
+          y="5"
+          textAnchor="middle"
+          fill={activelySpeaking ? "#111827" : "#F8FAFC"}
+          fontSize="17"
+          fontWeight="bold"
+          fontFamily="'Noto Sans Devanagari', sans-serif"
+        >
+          {actor.name}
+        </text>
+      </g>
+    </g>
+  );
+};
+
+const BeatRenderer: React.FC<{
+  beat: ComputedBeat;
+  hasVoiceover: boolean;
+}> = ({ beat, hasVoiceover }) => {
+  const localFrame = useCurrentFrame();
+
+  const zoom = Math.max(
+    0.5,
+    interpolate(localFrame, [0, beat.durationInFrames], beat.cameraZoom, {
+      extrapolateRight: "clamp",
+    })
+  );
+
+  const panX = interpolate(
+    localFrame,
+    [0, beat.durationInFrames],
+    beat.cameraPanX,
+    { extrapolateRight: "clamp" }
+  );
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#090D16", overflow: "hidden" }}>
+      {hasVoiceover && <Audio src={staticFile(`beat_${beat.id}.mp3`)} />}
+
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "relative",
+          transform: `scale(${zoom}) translateX(${panX}px)`,
+          transformOrigin: "center center",
+        }}
+      >
+        <SceneBackdrop location={beat.location} localFrame={localFrame} />
+
+        <svg
+          viewBox="0 0 1920 1080"
+          style={{
+            width: "100%",
+            height: "100%",
+            position: "absolute",
+            inset: 0,
+          }}
+        >
+          {beat.actors.map((actor, idx) => (
+            <DetailedCharacterRig
+              key={`${beat.id}_${actor.role}_${idx}`}
+              actor={actor}
+              localFrame={localFrame}
+              speechFrames={beat.speechFrames}
+            />
+          ))}
+        </svg>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: 34,
+          transform: "translateX(-50%)",
+          width: "86%",
+          padding: "18px 28px",
+          borderRadius: 18,
+          backgroundColor: "rgba(9, 13, 22, 0.92)",
+          border: "2.5px solid #F59E0B",
+          color: "#FFFFFF",
+          fontFamily: "'Noto Sans Devanagari', sans-serif",
+          display: "flex",
+          flexDirection: "column",
+          gap: 6,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ fontWeight: 800, fontSize: 18, color: "#FBBF24" }}>
+            BROZ TOON
+          </span>
+          <span
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              color: "#38BDF8",
+              backgroundColor: "rgba(56, 189, 248, 0.16)",
+              padding: "2px 10px",
+              borderRadius: 6,
+            }}
+          >
+            {beat.speaker}
+          </span>
+          <span style={{ fontSize: 16, color: "#CBD5E1" }}>{beat.titleTag}</span>
+          <span style={{ marginLeft: "auto", fontSize: 15, color: "#94A3B8" }}>
+            Scene {beat.id}/{BEAT_TEMPLATES.length}
+          </span>
+        </div>
+        <div style={{ fontSize: 24, lineHeight: 1.38, color: "#F8FAFC" }}>
+          {beat.subtitle}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export interface FiveBahusStoryProps {
+  hasVoiceover?: boolean;
+}
+
+export const FiveBahusStory: React.FC<FiveBahusStoryProps> = ({
+  hasVoiceover = true,
+}) => {
+  const [durations, setDurations] = useState<Record<string, number> | null>(
+    null
+  );
+  const [handle] = useState<number | null>(() =>
+    hasVoiceover ? delayRender("Load per-beat Hindi voice durations") : null
+  );
+
+  useEffect(() => {
+    if (!hasVoiceover || handle === null) {
+      return;
+    }
+
+    let cancelled = false;
+    fetch(staticFile("audio-durations.json"))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data === "object") {
+          setDurations(data as Record<string, number>);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setDurations(null);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          continueRender(handle);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hasVoiceover, handle]);
+
+  const { beats } = buildComputedBeats(durations);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#090D16" }}>
+      {beats.map((beat) => (
+        <Sequence
+          key={beat.id}
+          from={beat.startFrame}
+          durationInFrames={beat.durationInFrames}
+        >
+          <BeatRenderer beat={beat} hasVoiceover={hasVoiceover} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+export default FiveBahusStory;
