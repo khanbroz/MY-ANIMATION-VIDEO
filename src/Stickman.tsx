@@ -238,13 +238,12 @@ export const Stickman: React.FC<StickmanProps> = ({
   const { fps } = useVideoConfig();
   const { scene, localFrame } = getSceneAtFrame(scenes, frame);
 
-  const villageBg = staticFile("/village_bg.jpg");
-  const sonuImg = staticFile("/sonu.png");
-  const maaImg = staticFile("/maa.png");
-  const kakaImg = staticFile("/kaka.png");
-  const voiceSrc = staticFile("/voiceover.mp3");
+  const villageBg = staticFile("village_bg.jpeg");
+  const sonuImg = staticFile("sonu.png");
+  const maaImg = staticFile("maa.png");
+  const kakaImg = staticFile("kaka.png");
+  const voiceSrc = staticFile("voiceover.mp3");
 
-  // Voice activity window during the first ~72% of each scene so talking motion matches narration
   const voiceActiveFrames = Math.floor(scene.durationInFrames * 0.72);
   const isSpeakingNow =
     scene.speaker !== "Narrator" && localFrame < voiceActiveFrames;
@@ -254,7 +253,6 @@ export const Stickman: React.FC<StickmanProps> = ({
   const idleBreathing = Math.sin(localFrame * 0.14) * 4;
   const walkStep = Math.abs(Math.sin(localFrame * 0.22)) * 14;
 
-  // Action-specific camera framing so action matches the story beat
   const cameraZoom =
     scene.action === "finding_pouch"
       ? interpolate(localFrame, [0, scene.durationInFrames], [1.06, 1.14], {
@@ -289,7 +287,6 @@ export const Stickman: React.FC<StickmanProps> = ({
     config: { damping: 16, stiffness: 110 },
   });
 
-  // Pouch pickup & handoff progress tied directly to localFrame
   const pouchPickedUp = localFrame >= Math.floor(scene.durationInFrames * 0.38);
   const pouchHandedOver = localFrame >= Math.floor(scene.durationInFrames * 0.45);
 
@@ -321,7 +318,6 @@ export const Stickman: React.FC<StickmanProps> = ({
           }}
         />
 
-        {/* 1. WALKING_PATH: Sonu walks along the village path */}
         {scene.action === "walking_path" && (
           <div
             style={{
@@ -347,7 +343,6 @@ export const Stickman: React.FC<StickmanProps> = ({
           </div>
         )}
 
-        {/* 2. MARKET_CROWD: Sonu walks back from market */}
         {scene.action === "market_crowd" && (
           <div
             style={{
@@ -373,7 +368,6 @@ export const Stickman: React.FC<StickmanProps> = ({
           </div>
         )}
 
-        {/* 3. FINDING_POUCH: Pouch on ground -> Sonu bends & picks it up */}
         {scene.action === "finding_pouch" && (
           <div style={{ position: "absolute", inset: 0 }}>
             {!pouchPickedUp && (
@@ -447,7 +441,6 @@ export const Stickman: React.FC<StickmanProps> = ({
           </div>
         )}
 
-        {/* 4. HOME_TALK: Sonu & Maa talk (active speaker bounces & tilts) */}
         {scene.action === "home_talk" && (
           <div style={{ position: "absolute", inset: 0, opacity: enterSpring }}>
             <div
@@ -488,7 +481,6 @@ export const Stickman: React.FC<StickmanProps> = ({
           </div>
         )}
 
-        {/* 5. RETURNING_POUCH: Sonu walks up to Budha Kaka & hands over pouch */}
         {scene.action === "returning_pouch" && (
           <div style={{ position: "absolute", inset: 0, opacity: enterSpring }}>
             <div
@@ -569,7 +561,6 @@ export const Stickman: React.FC<StickmanProps> = ({
         )}
       </div>
 
-      {/* Bottom Speaker & Subtitle Bar */}
       <div
         style={{
           position: "absolute",
