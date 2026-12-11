@@ -1,110 +1,37 @@
-name: Render Remotion Video
+name: Render Broz Toon Video
+
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install Hindi Fonts
-        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core ffmpeg
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install system fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core ffmpeg
+
       - name: Install dependencies
         run: npm ci
-      - name: Generate 80 Hindi Cartoon Story Voices + Intro Sound
-        run: |
-          pip install edge-tts
-          mkdir -p public
-          ffmpeg -f lavfi -i "sine=frequency=523:duration=0.35" -f lavfi -i "sine=frequency=659:duration=0.35" -f lavfi -i "sine=frequency=784:duration=0.8" -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1,afade=t=out:st=0.9:d=0.6,volume=0.35" public/intro.mp3 -y
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "चंदनपुर गाँव में एक गरीब माँ अपने दो बेटों, राजू और सोनू के साथ रहती थी।" --write-media public/line1.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "बड़ा बेटा राजू बेहद आलसी था, जबकि छोटा बेटा सोनू दिन-रात मेहनत करता था।" --write-media public/line2.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "बेटा राजू, सूरज सिर पर आ गया है! उठ जा और सोनू के साथ खेतों में चल।" --write-media public/line3.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "अरे माँ, मेरे पेट में बहुत दर्द हो रहा है! इतनी धूप में मैं काम नहीं कर सकता।" --write-media public/line4.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "कोई बात नहीं माँ, भैया को आराम करने दो। मैं अकेला ही खेत का सारा काम कर लूँगा।" --write-media public/line5.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "सोनू, तू ही मेरा असली सहारा है बेटा। भगवान तेरी मेहनत का फल ज़रूर देगा।" --write-media public/line6.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "सोनू सुबह से शाम तक खेत में पसीना बहाता, और राजू पेड़ की छांव में खर्राटे भरता।" --write-media public/line7.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "ये सोनू भी कितना पागल है! दिन भर मिट्टी में हाथ गंदे करता है और मिलता कुछ नहीं।" --write-media public/line8.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "भैया, मेहनत करने से कभी किसी का नुकसान नहीं होता। देखना एक दिन हमारी किस्मत बदलेगी।" --write-media public/line9.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "हाँ हाँ, देख लेंगे तेरी किस्मत! जा, मुझे अब सोने दे, नींद खराब मत कर।" --write-media public/line10.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "एक दिन गाँव का सबसे लालची साहूकार सेठ धनीराम उनके दरवाज़े पर आ धमका।" --write-media public/line11.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "अरे ओ रामू की माँ! बाहर निकल! तेरे पति ने मुझसे पचास हज़ार रुपये उधार लिए थे!" --write-media public/line12.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "सेठ जी, फसल कटते ही हम थोड़ा-थोड़ा करके आपका सारा कर्ज़ चुका देंगे!" --write-media public/line13.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "बकवास बंद कर! छह महीने में पूरे पैसे नहीं दिए, तो तेरा घर और खेत दोनों नीलाम कर दूँगा!" --write-media public/line14.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "बाप रे! सेठ तो घर छीन लेगा! मैं यहाँ से शहर भाग जाता हूँ, वरना मुझे भी मजदूरी करनी पड़ेगी!" --write-media public/line15.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "ठहरिए सेठ जी! छह महीने के अंदर मैं आपके पूरे पचास हज़ार रुपये ब्याज सहित लौटा दूँगा!" --write-media public/line16.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "हा हा हा! तू, एक मामूली लड़का पचास हज़ार कमाएगा? ठीक है, देखता हूँ तेरी औकात!" --write-media public/line17.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "बेटा सोनू, इतना बड़ा वादा क्यों किया? हमारे पास तो बीज खरीदने के भी पैसे नहीं हैं!" --write-media public/line18.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "माँ, हिम्मत रखो! हमारे पास दो हाथ और उपजाऊ ज़मीन है। हम हार नहीं मानेंगे!" --write-media public/line19.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "लेकिन मुसीबत यहीं खत्म नहीं हुई। उस साल चंदनपुर गाँव में भयंकर सूखा पड़ गया।" --write-media public/line20.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "बारिश की एक बूंद भी नहीं गिरी और सभी किसानों की फसलें धूप में जलने लगीं।" --write-media public/line21.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "हे भगवान, ये कैसा इम्तिहान है! बिना पानी के तो हमारी सारी फसल सूख जाएगी!" --write-media public/line22.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "मैंने तो पहले ही कहा था! अब तो सेठ धनीराम हमारा घर पक्का ले जाएगा!" --write-media public/line23.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "रुको माँ! गाँव के पीछे पहाड़ी पर एक झरना बहता है। मैं वहाँ से नहर खोदकर पानी लाऊँगा!" --write-media public/line24.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "हा हा हा! अकेला लड़का पहाड़ से नहर खोदेगा? भाई, तेरा दिमाग खराब हो गया है!" --write-media public/line25.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "हँसना है तो हँस लो भैया, लेकिन मैं अपने खेत को सूखने नहीं दूँगा!" --write-media public/line26.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "अगले दिन से सोनू फावड़ा लेकर पहाड़ी की पथरीली ज़मीन खोदने में जुट गया।" --write-media public/line27.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "उसके हाथों में छाले पड़ गए, पूरा शरीर पसीने से भीग गया, पर उसने हार नहीं मानी।" --write-media public/line28.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "बेटा, थोड़ा खाना खा ले! सुबह से तूने पानी की एक घूँट भी नहीं पी है!" --write-media public/line29.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "बस थोड़ा सा रास्ता और बाकी है माँ! आज पानी हमारे खेत तक पहुँच ही जाएगा!" --write-media public/line30.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "अरे मूर्ख लड़के, पत्थर खोदने से पानी नहीं निकलता! चुपचाप घर की चाबी मुझे सौंप दे!" --write-media public/line31.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "अभी दो महीने बाकी हैं सेठ जी! और यह देखिए—मेरी मेहनत का चमत्कार!" --write-media public/line32.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "जैसे ही सोनू ने आखिरी पत्थर हटाया, झरने का ठंडा पानी तेज़ी से नहर में बहने लगा!" --write-media public/line33.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "वाह मेरे लाल! तूने तो असंभव को संभव कर दिखाया! पानी आ गया!" --write-media public/line34.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "ये कैसे हो गया?! इस लड़के ने तो सचमुच पहाड़ का पानी खेत में मोड़ दिया!" --write-media public/line35.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "अरे वाह! सोनू ने तो कमाल कर दिया! अब तो बैठे-बिठाए हमारी फसल उगेगी!" --write-media public/line36.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "पानी मिलते ही सोनू के खेत में हरी-भरी सब्ज़ियाँ और सुनहरी गेहूँ की फसल लहलहा उठी।" --write-media public/line37.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "माँ, इस बार हमारी फसल पूरे गाँव में सबसे अच्छी हुई है! मैं कल इसे शहर की मंडी ले जाऊँगा।" --write-media public/line38.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "ध्यान से जाना बेटा, रास्ते में घना जंगल पड़ता है और पैसे संभाल कर रखना।" --write-media public/line39.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "शहर की मंडी में सोनू की ताज़ी और जैविक फसल हाथों-हाथ महँगे दामों में बिक गई।" --write-media public/line40.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "सत्तर हज़ार रुपये! अब सेठ धनीराम का कर्ज़ भी चुक जाएगा और हमारे अच्छे दिन भी आएंगे!" --write-media public/line41.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "घर लौटकर सोनू ने माँ के हाथों में पैसों की पोटली रख दी, और घर में खुशियों का माहौल छा गया।" --write-media public/line42.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "आज तेरे पिताजी होते तो तुझ पर बहुत गर्व करते बेटा! मैं ये पैसे संदूक में रख देती हूँ।" --write-media public/line43.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "सत्तर हज़ार रुपये! अगर ये पैसे मुझे मिल जाएं, तो मैं शहर जाकर राजाओं की तरह ऐश करूँगा!" --write-media public/line44.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "राजू के मन में लालच आ गया। उधर सेठ धनीराम भी सोनू की सफलता से जल रहा था।" --write-media public/line45.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "सुन राजू, तेरी माँ और भाई सारे पैसे खुद रख लेंगे और तुझे घर से बाहर निकाल देंगे!" --write-media public/line46.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "क्या सच में सेठ जी? तो फिर मुझे क्या करना चाहिए?" --write-media public/line47.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "आज रात संदूक से पैसे निकालकर मेरे पास ले आ। मैं तुझे शहर में बड़ा व्यापारी बना दूँगा!" --write-media public/line48.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "सेठ की बातों में आकर राजू ने आधी रात को अपने ही घर के संदूक से पैसों की पोटली चुरा ली।" --write-media public/line49.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "माफ़ करना माँ, लेकिन मुझे अपनी ज़िंदगी जीने के लिए ये पैसे लेने ही पड़ेंगे!" --write-media public/line50.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "राजू अंधेरे जंगल के रास्ते सेठ धनीराम की हवेली की ओर भागा, जहाँ सेठ पहले से घात लगाए बैठा था।" --write-media public/line51.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "सेठ जी, मैं पूरे सत्तर हज़ार रुपये ले आया हूँ! अब मुझे शहर भेज दीजिए!" --write-media public/line52.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "हा हा हा! बेवकूफ़ राजू! तूने अपने ही भाई को धोखा दिया, अब तुझे क्या लगता है मैं तुझे पैसे दूँगा?" --write-media public/line53.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "ये क्या कर रहे हैं सेठ जी? मेरे पैसे वापस दीजिए! बचाओ! कोई मुझे बचाओ!" --write-media public/line54.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "सेठ धनीराम ने राजू से पोटली छीन ली और उसे घने जंगल में धक्का देकर भाग निकला।" --write-media public/line55.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "अरे सोनू, जल्दी उठ! संदूक खुला पड़ा है और राजू भी घर में नहीं है!" --write-media public/line56.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "घबराओ मत माँ! भैया ज़रूर सेठ धनीराम के बहकावे में आ गए हैं। मैं अभी उन्हें ढूँढने जाता हूँ!" --write-media public/line57.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "सोनू लालटेन लेकर जंगल की तरफ़ दौड़ा। रास्ते में उसे कराहते हुए राजू ज़मीन पर पड़ा मिला।" --write-media public/line58.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "भैया! आपको ये चोट कैसे लगी? उठिए भैया, मैं आ गया हूँ!" --write-media public/line59.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "सोनू, मुझे माफ़ कर दे! लालच में अंधा होकर मैंने तेरी मेहनत के पैसे चुराए और सेठ ने मुझे लूट लिया!" --write-media public/line60.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "पैसों की चिंता मत करो भैया, आपकी जान मेरे लिए सबसे कीमती है। पहले घर चलिए!" --write-media public/line61.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "अगली सुबह गाँव की पंचायत बैठी, जहाँ सेठ धनीराम झूठा कागज़ दिखाकर घर कब्ज़ा करने आया था।" --write-media public/line62.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "मुखिया जी, छह महीने पूरे हो गए! न इन लोगों ने कर्ज़ चुकाया और न ही इनके पास कोई सबूत है!" --write-media public/line63.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "झूठ मत बोल सेठ! तूने कल रात जंगल में मुझसे सत्तर हज़ार रुपये छीने हैं!" --write-media public/line64.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "ये लड़का पागल है मुखिया जी! भला इन गरीबों के पास सत्तर हज़ार रुपये कहाँ से आएंगे?" --write-media public/line65.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "सबूत मेरे पास है मुखिया जी! शहर के व्यापारी की रसीद और सेठ के जूते का निशान जंगल की मिट्टी में है!" --write-media public/line66.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "मुखिया जी ने जब सेठ की हवेली की तलाशी ली, तो सोनू के नाम लिखी पैसों की पोटली वहीं मिल गई!" --write-media public/line67.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "सच कभी छिपता नहीं है सेठ! भगवान ने आज मेरे बच्चों को न्याय दिला ही दिया!" --write-media public/line68.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-18Hz --rate=+6% --text "मुझे माफ़ कर दो मुखिया जी! मैं अब कभी किसी गरीब को नहीं सताऊँगा!" --write-media public/line69.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "पंचायत ने सेठ का कर्ज़ माफ़ करवाया और चोरी की सज़ा में उसे गाँव की नहर साफ़ करने का दंड दिया।" --write-media public/line70.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "माँ और सोनू, आज मेरी आँखें खुल गईं। आलस और लालच इंसान को सिर्फ़ बर्बादी की ओर ले जाते हैं।" --write-media public/line71.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "आज से मैं भी तुम्हारे साथ कंधे से कंधा मिलाकर खेतों में मेहनत करूँगा!" --write-media public/line72.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "गले लग जाओ भैया! जब दो भाई एक साथ खड़े हों, तो दुनिया की कोई ताकत उन्हें हरा नहीं सकती!" --write-media public/line73.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "आज मेरी तपस्या सफल हो गई! मेरे दोनों बेटे अब एक साथ मिलकर जीवन में आगे बढ़ेंगे।" --write-media public/line74.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "इसके बाद राजू और सोनू ने मिलकर अपनी नहर का पानी पूरे गाँव के किसानों के खेतों तक पहुँचाया।" --write-media public/line75.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=+10Hz --rate=+12% --text "अब चंदनपुर गाँव का कोई भी किसान सूखे की वजह से भूखा नहीं रहेगा!" --write-media public/line76.mp3
-          edge-tts --voice hi-IN-MadhurNeural --pitch=-8Hz --rate=+8% --text "और हम दोनों भाई मिलकर पूरे गाँव की फसल शहर की मंडी में बेचेंगे!" --write-media public/line77.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "देखते ही देखते चंदनपुर गाँव खुशहाल हो गया और दोनों भाइयों की एकता की मिसाल दी जाने लगी।" --write-media public/line78.mp3
-          edge-tts --voice hi-IN-SwaraNeural --pitch=+6Hz --rate=+10% --text "प्यारे दोस्तों, इस कहानी से हमें सीख मिलती है कि मेहनत और ईमानदारी का फल हमेशा मीठा होता है।" --write-media public/line79.mp3
-          edge-tts --voice hi-IN-MadhurNeural --rate=+10% --text "अगर आपको यह कहानी पसंद आई हो, तो वीडियो को लाइक करें और चैनल को सब्सक्राइब ज़रूर करें!" --write-media public/line80.mp3
-      - name: Render Video
-        run: npx remotion render HelloWorld out/video.mp4
-      - name: Upload Video
+
+      - name: Render video
+        run: npx remotion render src/Root.tsx BrozToonSachaiKoJit out/broz-toon-sachai-ko-jit.mp4
+
+      - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-video
-          path: out/video.mp4
+          name: broz-toon-video
+          path: out/broz-toon-sachai-ko-jit.mp4
