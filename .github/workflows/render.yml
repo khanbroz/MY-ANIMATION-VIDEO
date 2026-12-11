@@ -1,10 +1,9 @@
 name: Render Broz Toon Video
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   render:
@@ -19,51 +18,34 @@ jobs:
           node-version: "20"
           cache: "npm"
 
-      - name: Install system fonts and ffmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core ffmpeg python3-pip
-
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate synchronized voiceover
+      - name: Generate Section 1 Hindi voiceover
         run: |
           mkdir -p public
-          pip install gTTS
-          python3 -c '
+          python3 -m venv .venv
+          .venv/bin/pip install gTTS
+          .venv/bin/python - << 'EOF'
           from gtts import gTTS
 
           lines = [
-              "Ek chhote se gaon mein Sonu apni imandari ke liye jaana jaata tha. Subah ki dhoop mein woh bazar ki taraf chal pada.",
-              "Aaj mujhe bazar jaakar zaroori samaan laana hai, aur samay par ghar bhi lautna hai taaki maa ki madad kar sakoon.",
-              "Gaon ki kachchi sadak aur hariyali ke beech Sonu shaanti aur imandari se aage badhta raha.",
-              "Bazar mein logon ki bheed thi aur chahal-pahal thi. Apna kaam poora karke Sonu ab ghar ki taraf laut raha tha.",
-              "Samaan to mil gaya, ab dhyan se chalte hue ghar lautna hai. Raaste mein har kadam sambhal kar rakhna hoga.",
-              "Bazar se nikal kar Sonu wapas gaon ke raaste par aaya, jahan charon taraf khamoshi aur taazi hawa thi.",
-              "Raaste mein achanak Sonu ki nazar zameen par padi. Wahan ek kapde ki potli giri hui thi, jisme paise the.",
-              "Arre! Yeh potli kiski gir gayi? Iske andar paise hain. Kisi buzurag ya mehenat karne wale ki kamai ho sakti hai.",
-              "Sonu ne potli utha li aur mann mein thaan liya ki woh ise chhupayega nahi balki iske asli malik ko dhoondh kar dega.",
-              "Maa, ghar lautte waqt mujhe raaste mein yeh paise ki potli mili hai. Yeh hamari mehenat ki kamai nahi hai.",
-              "Beta Sonu, tumne bilkul sahi kiya. Jo cheez hamari mehenat ki nahi hai, uspar kabhi lobh nahi karna chahiye.",
-              "Jiski yeh potli khoyi hai, woh zaroor pareshan hoga. Pata lagao ki yeh kiski hai aur aadar ke saath lauta do.",
-              "Haan maa, main abhi gaon mein poochta hoon. Sachai ke raaste par chalne se hi asli khushi aur samman milta hai.",
-              "Gaon mein pata karne par Sonu ko maloom hua ki yeh potli Budha Kaka ki thi, jo raaste mein gir gayi thi.",
-              "Pranam Budha Kaka! Yeh potli mujhe raaste mein mili thi. Bina kisi der ke main aapki potli lautaane aaya hoon.",
-              "Jeete raho beta Sonu! Meri poore jeevan ki jama-poonji isme thi. Tumhari imandari ne mujhe badi chinta se bacha liya.",
-              "Us din ke baad poore gaon mein Sonu ki izzat aur badh gayi. Seekh: sachai aur imandari se mila samman kabhi kam nahi hota."
+              "Gaon ke beech mein Vaidya Mohan Ji ki purani ayurvedic dukaan thi, jahan subah se hi jadibooti aur churna ki khushboo phaili rehti thi.",
+              "Lekin samay ke saath gaon walon ki aadat badalne lagi. Log ab desi jadibooti ke bajay shehar ke clinic aur medical store ki taraf jaane lage the.",
+              "Pitaji, subah se dopahar ho gayi par dukaan mein ek bhi grahak nahi aaya. Pehle roz pachas-saath pudiya banti thi, aaj sirf do chhote order hain.",
+              "Haan pitaji, itni kam kamai mein itne bade parivar ka kharcha aur dukaan ka kiraya kaise chalega? Sab log shehar ki dawaon ke peeche bhaag rahe hain.",
+              "Dhiraj rakho beton. Hamare purkhon ka ayurvedic gyan jad se bimari mitata hai. Mushkil waqt zaroor hai, par sachai aur mehnat kabhi bekaar nahi jaati."
           ]
 
-          full_text = " ".join(lines)
-          gTTS(text=full_text, lang="hi").save("public/voiceover.mp3")
-          '
+          gTTS(text=" ".join(lines), lang="hi").save("public/section1_voiceover.mp3")
+          EOF
 
-      - name: Render 10-minute video
+      - name: Render Section 1 Test Video
         timeout-minutes: 30
-        run: npx remotion render src/index.ts BrozToonSachaiKoJit out/broz-toon-sachai-ko-jit.mp4 --concurrency=2
+        run: npx remotion render src/index.ts Section1Test out/section1-test.mp4 --concurrency=2
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: broz-toon-video
-          path: out/broz-toon-sachai-ko-jit.mp4
+          name: broz-toon-section1
+          path: out/section1-test.mp4
