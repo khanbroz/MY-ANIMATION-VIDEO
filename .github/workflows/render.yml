@@ -1,13 +1,13 @@
-name: Render Broz Toon Video
+name: Render Remotion Video
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,96 +18,14 @@ jobs:
           node-version: "20"
           cache: "npm"
 
-      - name: Install dependencies and ffmpeg
-        run: |
-          npm ci
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto fonts-noto-core
-          fc-cache -f -v
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Generate Multi-Voice Hindi Audio & Exact Durations
-        run: |
-          mkdir -p public
-          python3 -m venv .venv
-          .venv/bin/pip install edge-tts gTTS
-          .venv/bin/python - << 'EOF'
-          import asyncio
-          import json
-          import os
-          import subprocess
-          import edge_tts
-          from gtts import gTTS
-
-          LINES = [
-              (1, "hi-IN-SwaraNeural", "+4%", "+10Hz", "अरी मीरा! सूरज सिर पर चढ़ने का इंतज़ार कर रही है क्या? गाय का गोबर कब उठेगा, पानी कब भरा जाएगा और मेरी चाय कब बनेगी?"),
-              (2, "hi-IN-SwaraNeural", "+3%", "+9Hz", "माँ, भाभी की पायल देखो। कितनी चमक रही है। लगता है मायके वालों ने बहुत दिखावा किया है।"),
-              (3, "hi-IN-SwaraNeural", "+2%", "+8Hz", "क्या करें बहनजी, आजकल की लड़कियों को चूल्हे-चौके का सलीका ही नहीं सिखाया जाता। नमक थोड़ा तेज़ हो गया है, माफ़ करना।"),
-              (4, "hi-IN-SwaraNeural", "-2%", "+2Hz", "राहुल, क्या मैं सच में इतनी बुरी हूँ? मैं सुबह से शाम तक खटती हूँ, फिर भी माँ जी को हर बात में कमी क्यों दिखती है?"),
-              (5, "hi-IN-SwaraNeural", "+3%", "+10Hz", "हाय राम! जिस बेटे को नौ महीने कोख में रखा, आज वह बीवी के पीछे माँ को पराया समझ रहा है।"),
-              (6, "hi-IN-SwaraNeural", "+4%", "+11Hz", "ज़रूर मीरा ने अपने मायके भिजवाया होगा! कल ही उसका भाई गाँव के रास्ते दिखा था।"),
-              (7, "hi-IN-SwaraNeural", "-2%", "+1Hz", "माँ जी, यह मेरी माँ की चिट्ठी है... और यह मेरी पायल है। इसमें घर का कुछ नहीं है।"),
-              (8, "hi-IN-SwaraNeural", "-1%", "+3Hz", "सुन बेटी, झुकना अच्छा है, पर इतना मत झुको कि रीढ़ ही टूट जाए। सच देर से सही, पर सामने ज़रूर आता है।"),
-              (9, "hi-IN-MadhurNeural", "-6%", "-10Hz", "आ बेटी। तेरे दुख का मुझे एहसास है। बस थोड़ा धैर्य रख, हर रात के बाद सुबह होती है।"),
-              (10, "hi-IN-MadhurNeural", "-5%", "-8Hz", "यह क्या है? यह तो वही पोटली है... और यह दुपट्टा किसका है? असली खेल तो भीतर खेला गया था।"),
-              (11, "hi-IN-SwaraNeural", "+3%", "+8Hz", "अरे तो क्या हुआ? लड़की है, नादानी हो गई। बहू को इतना बड़ा मुद्दा बनाने की क्या ज़रूरत थी?"),
-              (12, "hi-IN-SwaraNeural", "+1%", "+5Hz", "आह... मेरा सिर फटा जा रहा है... मीरा से कह दे कि मेरे पैर दबाए और काढ़ा बना लाए।"),
-              (13, "hi-IN-MadhurNeural", "-6%", "-10Hz", "माताजी, आपको कोई जानलेवा रोग नहीं है। बस ज़्यादा गुस्सा और चिंता छोड़ दीजिए, शांति की ज़रूरत है।"),
-              (14, "hi-IN-SwaraNeural", "+0%", "+3Hz", "बाबूजी, मैंने जो थोड़े-थोड़े पैसे और मायके के गहने संभालकर रखे थे, वे ज़रूरत पड़ने पर काम आ सकते हैं।"),
-              (15, "hi-IN-MadhurNeural", "-7%", "-12Hz", "सुमित्रा, आज बस कर! मीरा ने हर बार तेरी डांट सहीं, और आज जब तू मुसीबत में है तो वही आगे खड़ी है।"),
-              (16, "hi-IN-SwaraNeural", "-3%", "-2Hz", "मीरा... बेटा... मैंने तेरे साथ बहुत बुरा किया। आज से यह घर तेरा भी उतना ही है जितना मेरा।"),
-              (17, "hi-IN-SwaraNeural", "-1%", "+2Hz", "भाभी, मुझे माफ़ कर दो। मैंने नादानी और जलन में तुम्हें बहुत परेशान किया।"),
-              (18, "hi-IN-SwaraNeural", "-2%", "+1Hz", "ले बेटा, आज से यह पायल पूरे घर में गूँजेगी। तेरे कदमों से इस घर में बरकत आई है।"),
-          ]
-
-          async def synth_one(idx, voice, rate, pitch, text, out_mp3):
-              for attempt in range(4):
-                  try:
-                      comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-                      await comm.save(out_mp3)
-                      if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
-                          return
-                  except Exception as exc:
-                      print(f"Beat {idx} edge-tts attempt {attempt + 1} failed: {exc}")
-                      await asyncio.sleep(1.5 * (attempt + 1))
-
-              print(f"Beat {idx} falling back to gTTS")
-              gTTS(text=text, lang="hi").save(out_mp3)
-
-          async def main():
-              durations = {}
-              for idx, voice, rate, pitch, text in LINES:
-                  out_mp3 = f"public/beat_{idx}.mp3"
-                  await synth_one(idx, voice, rate, pitch, text, out_mp3)
-                  await asyncio.sleep(0.35)
-                  probe = subprocess.run(
-                      [
-                          "ffprobe",
-                          "-v",
-                          "error",
-                          "-show_entries",
-                          "format=duration",
-                          "-of",
-                          "default=noprint_wrappers=1:nokey=1",
-                          out_mp3,
-                      ],
-                      capture_output=True,
-                      text=True,
-                      check=True,
-                  )
-                  sec = float(probe.stdout.strip())
-                  durations[str(idx)] = round(sec, 3)
-
-              with open("public/audio-durations.json", "w", encoding="utf-8") as f:
-                  json.dump(durations, f, ensure_ascii=False, indent=2)
-
-          asyncio.run(main())
-          EOF
-
-      - name: Render 10-Minute Five Bahus Video
-        timeout-minutes: 45
-        run: npx remotion render src/index.ts FiveBahusStory10Min out/five-bahus-10min.mp4 --concurrency=2
+      - name: Render MP4 video
+        run: npx remotion render src/index.ts FiveBahusStory10Min out/story.mp4 --codec h264
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: broz-toon-five-bahus-10min
-          path: out/five-bahus-10min.mp4
+          name: five-bahus-story-video
+          path: out/story.mp4
